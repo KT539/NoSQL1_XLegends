@@ -1,0 +1,34 @@
+class Card
+  include Mongoid::Document
+  include Mongoid::Timestamps
+
+  # Probabilités de tirage (%) et points "Souls" — CDC section 3.1
+  RARITIES = {
+    "common" => { weight: 60, souls: 1 },
+    "rare"   => { weight: 30, souls: 5 },
+    "epic"   => { weight: 9,  souls: 10 },
+    "legend" => { weight: 1,  souls: 25 }
+  }.freeze
+
+  field :name, type: String
+  field :number, type: Integer
+  field :rarity, type: String
+  field :description, type: String
+  field :image, type: String
+  field :stats, type: Hash, default: {} # { attack:, health:, passive: } — attributs variables
+
+  belongs_to :game
+  has_many :inventories, dependent: :destroy
+
+  index({ game_id: 1 })
+  index({ game_id: 1, number: 1 }, { unique: true })
+  index({ game_id: 1, rarity: 1 })
+
+  validates :name, :number, presence: true
+  validates :number, uniqueness: { scope: :game_id }
+  validates :rarity, inclusion: { in: RARITIES.keys }
+
+  def souls
+    RARITIES.dig(rarity, :souls)
+  end
+end

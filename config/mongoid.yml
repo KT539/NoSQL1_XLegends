@@ -1,0 +1,36 @@
+# Configuration Mongoid — XLegend
+# Replica set local rs0 (3 nœuds, voir compose.yaml) : requis pour les transactions
+# multi-documents (ouverture de booster, échanges) et la démonstration CAP.
+# Choix CP : lectures sur le primaire, écritures et lectures en "majority".
+
+replica_set: &replica_set
+  hosts:
+    - localhost:27017
+    - localhost:27018
+    - localhost:27019
+  options:
+    replica_set: rs0
+    read:
+      mode: :primary
+    write_concern:
+      w: majority
+    read_concern:
+      level: majority
+    server_selection_timeout: 5
+
+development:
+  clients:
+    default:
+      <<: *replica_set
+      database: xlegend_development
+
+test:
+  clients:
+    default:
+      <<: *replica_set
+      database: xlegend_test
+
+production:
+  clients:
+    default:
+      uri: <%= ENV["MONGODB_URI"] %>
