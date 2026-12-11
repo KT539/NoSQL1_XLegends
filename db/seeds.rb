@@ -1,34 +1,69 @@
-# Données de démonstration XLegend — idempotent : `bin/rails db:seed` peut être relancé.
-#
-# TODO : remplacer les noms de jeux, de cartes et les images par le vrai catalogue
-# (illustrations autorisées ou originales, cf. CDC section 2).
+# Catalogue XLegend — idempotent pour des exécutions successives.
+# Le numéro d'une carte est stable au sein de son jeu.
+require "json"
 
-# Répartition par collection : chaque rareté doit exister (CDC section 6)
-CARDS_PER_RARITY = { "common" => 6, "rare" => 3, "epic" => 2, "legend" => 1 }.freeze
+collections = [
+  { name: "Elden Ring", description: "Les légendes de l'Entre-terre.", file: "elden_ring_cards.json" },
+  { name: "Mass Effect", description: "Les héros et antagonistes de la galaxie.", file: "mass_effect_cards.json" },
+  { name: "Skylanders", description: "Les héros et protecteurs des Skylands.", file: "skylanders_cards.json" },
+  { name: "GTA VI", description: "Les personnages et légendes de Leonida.", file: "gta6_cards.json" }
+]
 
-4.times do |g|
-  game = Game.find_or_create_by!(name: "Collection #{g + 1}") do |record|
-    record.description = "Description de la collection #{g + 1}"
+rarities = %w[common rare epic legend]
+
+# Vérifier tous les fichiers avant de commencer les écritures.
+catalogues = collections.map do |collection|
+  path = Rails.root.join("db", "seeds", collection.fetch(:file))
+  cards = JSON.parse(File.read(path, encoding: "UTF-8"))
+  raise "Catalogue invalide : #{path}" unless cards.is_a?(Array) && cards.any?
+
+  numbers = cards.map { |data| data.fetch("number") }
+  unless numbers.all? { |n| n.is_a?(Integer) && n.positive? } && numbers.uniq == numbers
+    raise "Numéros de cartes invalides ou dupliqués : #{path}"
   end
-
-  number = 0
-  CARDS_PER_RARITY.each do |rarity, count|
-    count.times do
-      number += 1
-      Card.find_or_create_by!(game: game, number: number) do |card|
-        card.name = "#{game.name} – Carte #{number}"
-        card.rarity = rarity
-        card.description = "Carte #{rarity} n°#{number} de #{game.name}"
-        card.stats = { "attack" => rand(1..10), "health" => rand(1..10) }
-      end
+  unless cards.map { |data| data.fetch("rarity") }.uniq.sort == rarities.sort
+    raise "Raretés invalides ou manquantes : #{path}"
+  end
+  cards.each do |data|
+    data.fetch("name")
+    data.fetch("description")
+    data.fetch("image")
+    stats = data.fetch("stats")
+    unless %w[attack health].all? { |key| stats[key].is_a?(Integer) && (1..10).cover?(stats[key]) }
+      raise "Statistiques invalides : #{path}, carte #{data['number']}"
     end
   end
+  [collection, cards]
 end
 
-%w[alice bob].each do |username|
-  User.find_or_create_by!(username: username) do |user|
-    user.email = "#{username}@xlegend.test"
-    user.password = "password"
+catalogues.each do |collection, cards|
+  game = Game.find_or_initialize_by(name: collection.fetch(:name))
+  game.description = collection.fetch(:description)
+  game.save!
+
+  cards.each do |data|
+    card = Card.find_or_initialize_by(game: game, number: data.fetch("number"))
+    card.assign_attributes(
+      name: data.fetch("name"),
+      rarity: data.fetch("rarity"),
+      description: data.fetch("description"),
+      stats: data.fetch("stats")
+    )
+    # Ne pas effacer une illustration ajoutée manuellement lors d'un nouveau seed.
+    card.image = data.fetch("image") if card.new_record? || !data.fetch("image").nil?
+    card.save!
+  end
+
+  puts "#{game.name} : #{cards.size} cartes importées"
+end
+
+# Comptes de démonstration exclusivement en développement/test.
+if Rails.env.development? || Rails.env.test?
+  %w[alice bob].each do |username|
+    User.find_or_create_by!(username: username) do |user|
+      user.email = "#{username}@xlegend.test"
+      user.password = "password"
+    end
   end
 end
 

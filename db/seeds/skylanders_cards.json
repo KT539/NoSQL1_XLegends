@@ -1,0 +1,178 @@
+[
+  {
+    "number": 1,
+    "name": "Chop Chop",
+    "rarity": "legend",
+    "description": "An undead skeletal warrior who combines swordsmanship with a powerful shield.",
+    "image": null,
+    "stats": {
+      "attack": 10,
+      "health": 10
+    }
+  },
+  {
+    "number": 2,
+    "name": "Spyro",
+    "rarity": "legend",
+    "description": "A courageous purple dragon who attacks with fire and powerful charges.",
+    "image": null,
+    "stats": {
+      "attack": 10,
+      "health": 10
+    }
+  },
+  {
+    "number": 3,
+    "name": "Whirlwind",
+    "rarity": "epic",
+    "description": "A magical dragon and unicorn hybrid who harnesses rainbows and storm clouds.",
+    "image": null,
+    "stats": {
+      "attack": 9,
+      "health": 9
+    }
+  },
+  {
+    "number": 4,
+    "name": "Camo",
+    "rarity": "epic",
+    "description": "A plant-like dragon who channels the power of nature and explosive fruit.",
+    "image": null,
+    "stats": {
+      "attack": 10,
+      "health": 9
+    }
+  },
+  {
+    "number": 5,
+    "name": "Trigger Happy",
+    "rarity": "epic",
+    "description": "An energetic gunslinger who overwhelms enemies with rapid golden projectiles.",
+    "image": null,
+    "stats": {
+      "attack": 10,
+      "health": 8
+    }
+  },
+  {
+    "number": 6,
+    "name": "Ghost Roaster",
+    "rarity": "rare",
+    "description": "An undead fighter who uses spectral powers and a spiked tail to defeat enemies.",
+    "image": null,
+    "stats": {
+      "attack": 9,
+      "health": 8
+    }
+  },
+  {
+    "number": 7,
+    "name": "Zap",
+    "rarity": "rare",
+    "description": "A water dragon who combines electric attacks with agile movement.",
+    "image": null,
+    "stats": {
+      "attack": 8,
+      "health": 8
+    }
+  },
+  {
+    "number": 8,
+    "name": "Terrafin",
+    "rarity": "rare",
+    "description": "A land shark who burrows underground and delivers powerful punches.",
+    "image": null,
+    "stats": {
+      "attack": 9,
+      "health": 8
+    }
+  },
+  {
+    "number": 9,
+    "name": "Eruptor",
+    "rarity": "rare",
+    "description": "A lava creature who unleashes fiery attacks and volcanic eruptions.",
+    "image": null,
+    "stats": {
+      "attack": 9,
+      "health": 8
+    }
+  },
+  {
+    "number": 10,
+    "name": "Wham-Shell",
+    "rarity": "common",
+    "description": "An armored crustacean warrior who fights with a heavy mace.",
+    "image": null,
+    "stats": {
+      "attack": 7,
+      "health": 7
+    }
+  },
+  {
+    "number": 11,
+    "name": "Dino-Rang",
+    "rarity": "common",
+    "description": "A dinosaur warrior who attacks with a pair of boomerangs.",
+    "image": null,
+    "stats": {
+      "attack": 7,
+      "health": 6
+    }
+  },
+  {
+    "number": 12,
+    "name": "Warnado",
+    "rarity": "common",
+    "description": "A spinning turtle who harnesses the power of wind and tornadoes.",
+    "image": null,
+    "stats": {
+      "attack": 6,
+      "health": 7
+    }
+  },
+  {
+    "number": 13,
+    "name": "Flameslinger",
+    "rarity": "common",
+    "description": "A swift elven archer who fires flaming arrows with exceptional precision.",
+    "image": null,
+    "stats": {
+      "attack": 7,
+      "health": 6
+    }
+  },
+  {
+    "number": 14,
+    "name": "Wrecking Ball",
+    "rarity": "common",
+    "description": "A small magical creature who attacks with his tongue and rolling charges.",
+    "image": null,
+    "stats": {
+      "attack": 6,
+      "health": 7
+    }
+  },
+  {
+    "number": 15,
+    "name": "Boomer",
+    "rarity": "common",
+    "description": "A troll demolition expert who relies on explosive attacks.",
+    "image": null,
+    "stats": {
+      "attack": 7,
+      "health": 6
+    }
+  },
+  {
+    "number": 16,
+    "name": "Stump Smash",
+    "rarity": "common",
+    "description": "A living tree warrior who crushes enemies with his powerful wooden arms.",
+    "image": null,
+    "stats": {
+      "attack": 7,
+      "health": 7
+    }
+  }
+]
