@@ -1,0 +1,12 @@
+<section class="w-full pb-10">
+  <h1 class="mb-6 text-3xl font-bold tracking-tight">Toutes les cartes</h1>
+  <ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+    <% @cards.each do |card| %>
+      <li class="flex aspect-[3/4] min-w-0 flex-col justify-end overflow-hidden rounded-xl border border-slate-700 bg-linear-to-br from-slate-800 to-slate-950 text-white shadow-sm">
+        <div class="border-t border-white/10 bg-slate-950/80 p-3">
+          <p class="text-sm font-semibold wrap-break-word sm:text-base"><%= card.name %></p>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+</section>
