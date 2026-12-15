@@ -1,2 +1,4 @@
-<h1>Openings#index</h1>
-<p>Find me in app/views/openings/index.html.erb</p>
+<h1>Pack Opening</h1>
+<%= form_with url: openings_path, method: :post, data: { turbo: false } do %>
+  <%= submit_tag "Open Pack" %>
+<% end %>
