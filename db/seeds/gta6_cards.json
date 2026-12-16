@@ -144,9 +144,9 @@
   },
   {
     "number": 14,
-    "name": "Capitaine Aldo Méndez",
+    "name": "Police",
     "rarity": "common",
-    "description": "A police officer patrolling the streets and responding to disturbances.",
+    "description": "Lights flashing, a Vice City patrol car tears through an intersection in pursuit.",
     "image_file": "flic.jpg",
     "stats": {
       "attack": 6,
@@ -157,7 +157,7 @@
     "number": 15,
     "name": "Vendeur",
     "rarity": "common",
-    "description": "A local shopkeeper trying to get through another unpredictable day.",
+    "description": "From the corner-store register to the jeweler’s glass counter, Leonida’s shopkeepers keep business moving.",
     "image_file": "vendeur.jpg",
     "stats": {
       "attack": 3,

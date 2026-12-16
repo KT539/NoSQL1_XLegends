@@ -45,12 +45,29 @@ class Card
   def image_url
     return image if image_identifier.blank?
 
-    uploader = CardImageUploader.new(self)
-    uploader.retrieve_from_store!(image_identifier)
-    uploader.url
+    stored_image_uploader.url
+  end
+
+  def render_svg(total: game.cards.count)
+    artwork = stored_image_uploader&.file
+    CardSvgRenderer.new.render(
+      name: name, description: description, rarity: rarity,
+      number: number, collection: game.name, total: total,
+      image_path: (artwork.path if artwork&.exists?)
+    )
   end
 
   def souls
     RARITIES.dig(rarity, :souls)
+  end
+
+  private
+
+  def stored_image_uploader
+    return if image_identifier.blank?
+
+    CardImageUploader.new(self).tap do |uploader|
+      uploader.retrieve_from_store!(image_identifier)
+    end
   end
 end

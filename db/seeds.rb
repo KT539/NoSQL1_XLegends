@@ -2,17 +2,10 @@
 # Le numéro d'une carte est stable au sein de son jeu.
 require "json"
 
-collections = [
-  { name: "Elden Ring", description: "Les légendes de l'Entre-terre.", file: "elden_ring_cards.json", image_directory: "EldenRing" },
-  { name: "Mass Effect", description: "Les héros et antagonistes de la galaxie.", file: "mass_effect_cards.json", image_directory: "MassEffect" },
-  { name: "Skylanders", description: "Les héros et protecteurs des Skylands.", file: "skylanders_cards.json", image_directory: "Skylanders" },
-  { name: "GTA VI", description: "Les personnages et légendes de Leonida.", file: "gta6_cards.json", image_directory: "GTAVI" }
-]
-
 rarities = %w[common rare epic legend]
 
 # Vérifier tous les fichiers avant de commencer les écritures.
-catalogues = collections.map do |collection|
+catalogues = CardCatalogues::ALL.map do |collection|
   path = Rails.root.join("db", "seeds", collection.fetch(:file))
   cards = JSON.parse(File.read(path, encoding: "UTF-8"))
   raise "Catalogue invalide : #{path}" unless cards.is_a?(Array) && cards.any?
