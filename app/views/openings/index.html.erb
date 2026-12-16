@@ -1,5 +1,3 @@
-<h1>Pack Opening</h1>
-<%= form_with url: openings_path, method: :post, data: { turbo: false } do %>
-  <%= select_tag :game_id, options_from_collection_for_select(@games, :id, :name, @game&.id) %>
-  <%= submit_tag "Open Pack" %>
-<% end %>
+<div class="fixed inset-x-0 top-20 bottom-0">
+  <%= render "booster_demo" %>
+</div>
