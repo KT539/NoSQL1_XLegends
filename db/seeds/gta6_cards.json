@@ -1,10 +1,10 @@
 [
   {
     "number": 1,
-    "name": "Jason",
+    "name": "Jason Duval",
     "rarity": "legend",
     "description": "A resourceful outlaw who takes on dangerous jobs and refuses to back down.",
-    "image": null,
+    "image_file": "jason.jpg",
     "stats": {
       "attack": 10,
       "health": 10
@@ -12,10 +12,10 @@
   },
   {
     "number": 2,
-    "name": "Lucia",
+    "name": "Lucia Caminos",
     "rarity": "legend",
     "description": "A determined outlaw who relies on quick thinking and fearless action.",
-    "image": null,
+    "image_file": "lucia.jpg",
     "stats": {
       "attack": 10,
       "health": 9
@@ -23,10 +23,10 @@
   },
   {
     "number": 3,
-    "name": "Bryan",
+    "name": "Brian Heder",
     "rarity": "epic",
     "description": "A streetwise contact who knows how to keep a risky operation moving.",
-    "image": null,
+    "image_file": "bryan.jpg",
     "stats": {
       "attack": 8,
       "health": 9
@@ -34,10 +34,10 @@
   },
   {
     "number": 4,
-    "name": "Raul",
+    "name": "Raul Bautista",
     "rarity": "epic",
     "description": "A confident operator who thrives when a plan turns into chaos.",
-    "image": null,
+    "image_file": "raul.jpg",
     "stats": {
       "attack": 9,
       "health": 8
@@ -45,10 +45,10 @@
   },
   {
     "number": 5,
-    "name": "Cal",
+    "name": "Cal Hampton",
     "rarity": "epic",
     "description": "An unpredictable accomplice with a talent for getting out of trouble.",
-    "image": null,
+    "image_file": "cal.jpg",
     "stats": {
       "attack": 8,
       "health": 8
@@ -56,10 +56,10 @@
   },
   {
     "number": 6,
-    "name": "Mattia",
+    "name": "Mattia Tauro",
     "rarity": "epic",
     "description": "A formidable figure who brings determination and nerve to the streets.",
-    "image": null,
+    "image_file": "mattia.jpg",
     "stats": {
       "attack": 9,
       "health": 8
@@ -67,10 +67,10 @@
   },
   {
     "number": 7,
-    "name": "Roxy",
+    "name": "Roxy Rashad",
     "rarity": "rare",
     "description": "A sharp-witted character who knows how to make the most of a bad situation.",
-    "image": null,
+    "image_file": "roxy.jpg",
     "stats": {
       "attack": 7,
       "health": 7
@@ -78,10 +78,10 @@
   },
   {
     "number": 8,
-    "name": "Bux",
+    "name": "Bae-Luxe",
     "rarity": "rare",
     "description": "A bold personality who brings energy and chaos wherever trouble starts.",
-    "image": null,
+    "image_file": "bux.jpg",
     "stats": {
       "attack": 8,
       "health": 6
@@ -92,7 +92,7 @@
     "name": "Valentina",
     "rarity": "rare",
     "description": "A composed character who stays focused when the pressure rises.",
-    "image": null,
+    "image_file": "valentina.jpg",
     "stats": {
       "attack": 7,
       "health": 8
@@ -100,10 +100,10 @@
   },
   {
     "number": 10,
-    "name": "Bobby",
+    "name": "Boobie Ike",
     "rarity": "rare",
     "description": "A resilient character who knows how to handle a difficult encounter.",
-    "image": null,
+    "image_file": "bobby.jpg",
     "stats": {
       "attack": 7,
       "health": 7
@@ -111,10 +111,10 @@
   },
   {
     "number": 11,
-    "name": "Dre’Quan",
+    "name": "Dre’Quan Priest",
     "rarity": "rare",
     "description": "An ambitious character who navigates the city through confidence and connections.",
-    "image": null,
+    "image_file": "drequan.jpg",
     "stats": {
       "attack": 7,
       "health": 8
@@ -125,7 +125,7 @@
     "name": "Mandy",
     "rarity": "rare",
     "description": "A resourceful character who can adapt when things do not go according to plan.",
-    "image": null,
+    "image_file": "mandy.jpg",
     "stats": {
       "attack": 6,
       "health": 8
@@ -133,10 +133,10 @@
   },
   {
     "number": 13,
-    "name": "Crocodile",
+    "name": "Crocodile américain",
     "rarity": "common",
     "description": "A fearsome reptile lurking in the waterways of Leonida.",
-    "image": null,
+    "image_file": "crocodile.jpg",
     "stats": {
       "attack": 7,
       "health": 6
@@ -144,10 +144,10 @@
   },
   {
     "number": 14,
-    "name": "Flic",
+    "name": "Capitaine Aldo Méndez",
     "rarity": "common",
     "description": "A police officer patrolling the streets and responding to disturbances.",
-    "image": null,
+    "image_file": "flic.jpg",
     "stats": {
       "attack": 6,
       "health": 6
@@ -158,7 +158,7 @@
     "name": "Vendeur",
     "rarity": "common",
     "description": "A local shopkeeper trying to get through another unpredictable day.",
-    "image": null,
+    "image_file": "vendeur.jpg",
     "stats": {
       "attack": 3,
       "health": 5
@@ -169,7 +169,7 @@
     "name": "PNJ",
     "rarity": "common",
     "description": "An ordinary resident caught up in the chaos of city life.",
-    "image": null,
+    "image_file": "pnj.jpg",
     "stats": {
       "attack": 2,
       "health": 4
@@ -177,10 +177,10 @@
   },
   {
     "number": 17,
-    "name": "Hulk rouge",
+    "name": "Kyle McKittrick",
     "rarity": "common",
     "description": "A red powerhouse with a larger-than-life presence and brute strength.",
-    "image": null,
+    "image_file": "hulk-rouge.jpg",
     "stats": {
       "attack": 7,
       "health": 7
@@ -191,7 +191,7 @@
     "name": "Chien enragé",
     "rarity": "common",
     "description": "An aggressive dog that charges at anyone who gets too close.",
-    "image": null,
+    "image_file": "chien-enrage.jpg",
     "stats": {
       "attack": 6,
       "health": 4
@@ -202,7 +202,7 @@
     "name": "Dolores",
     "rarity": "common",
     "description": "A determined local character who knows how to stand her ground.",
-    "image": null,
+    "image_file": "dolores.jpg",
     "stats": {
       "attack": 4,
       "health": 6
@@ -210,10 +210,10 @@
   },
   {
     "number": 20,
-    "name": "Bigfoot",
+    "name": "Mr. Mangrove",
     "rarity": "common",
     "description": "A mysterious creature rumored to roam the wilderness beyond the city.",
-    "image": null,
+    "image_file": "bigfoot.jpg",
     "stats": {
       "attack": 6,
       "health": 7

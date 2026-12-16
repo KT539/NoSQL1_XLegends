@@ -1,3 +1,5 @@
+require "fileutils"
+
 class Card
   include Mongoid::Document
   include Mongoid::Timestamps
@@ -15,6 +17,7 @@ class Card
   field :rarity, type: String
   field :description, type: String
   field :image, type: String
+  field :image_identifier, type: String
   field :stats, type: Hash, default: {} # { attack:, health:, passive: } — attributs variables
 
   belongs_to :game
@@ -27,6 +30,25 @@ class Card
   validates :name, :number, presence: true
   validates :number, uniqueness: { scope: :game_id }
   validates :rarity, inclusion: { in: RARITIES.keys }
+
+  def store_image(source)
+    uploader = CardImageUploader.new(self)
+    if image_identifier == source.basename.to_s
+      uploader.retrieve_from_store!(image_identifier)
+      return if uploader.file.exists? && FileUtils.compare_file(source, uploader.file.path)
+    end
+
+    File.open(source, "rb") { |file| uploader.store!(file) }
+    self.image_identifier = uploader.identifier
+  end
+
+  def image_url
+    return image if image_identifier.blank?
+
+    uploader = CardImageUploader.new(self)
+    uploader.retrieve_from_store!(image_identifier)
+    uploader.url
+  end
 
   def souls
     RARITIES.dig(rarity, :souls)

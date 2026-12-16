@@ -3,10 +3,10 @@
 require "json"
 
 collections = [
-  { name: "Elden Ring", description: "Les légendes de l'Entre-terre.", file: "elden_ring_cards.json" },
-  { name: "Mass Effect", description: "Les héros et antagonistes de la galaxie.", file: "mass_effect_cards.json" },
-  { name: "Skylanders", description: "Les héros et protecteurs des Skylands.", file: "skylanders_cards.json" },
-  { name: "GTA VI", description: "Les personnages et légendes de Leonida.", file: "gta6_cards.json" }
+  { name: "Elden Ring", description: "Les légendes de l'Entre-terre.", file: "elden_ring_cards.json", image_directory: "EldenRing" },
+  { name: "Mass Effect", description: "Les héros et antagonistes de la galaxie.", file: "mass_effect_cards.json", image_directory: "MassEffect" },
+  { name: "Skylanders", description: "Les héros et protecteurs des Skylands.", file: "skylanders_cards.json", image_directory: "Skylanders" },
+  { name: "GTA VI", description: "Les personnages et légendes de Leonida.", file: "gta6_cards.json", image_directory: "GTAVI" }
 ]
 
 rarities = %w[common rare epic legend]
@@ -24,14 +24,26 @@ catalogues = collections.map do |collection|
   unless cards.map { |data| data.fetch("rarity") }.uniq.sort == rarities.sort
     raise "Raretés invalides ou manquantes : #{path}"
   end
-  cards.each do |data|
+  image_directory = Rails.root.join("app/assets/images/card_image", collection.fetch(:image_directory))
+  cards = cards.map do |data|
     data.fetch("name")
     data.fetch("description")
-    data.fetch("image")
     stats = data.fetch("stats")
     unless %w[attack health].all? { |key| stats[key].is_a?(Integer) && (1..10).cover?(stats[key]) }
       raise "Statistiques invalides : #{path}, carte #{data['number']}"
     end
+
+    filename = data["image_file"]
+    source = if filename
+      unless filename.is_a?(String) && filename.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\.jpg\z/)
+        raise "Nom d’illustration invalide : #{path}, carte #{data['number']}"
+      end
+
+      image_directory.join(filename).tap do |image_path|
+        raise "Illustration introuvable : #{image_path}" unless image_path.file?
+      end
+    end
+    [data, source]
   end
   [collection, cards]
 end
@@ -41,7 +53,7 @@ catalogues.each do |collection, cards|
   game.description = collection.fetch(:description)
   game.save!
 
-  cards.each do |data|
+  cards.each do |data, source|
     card = Card.find_or_initialize_by(game: game, number: data.fetch("number"))
     card.assign_attributes(
       name: data.fetch("name"),
@@ -50,7 +62,8 @@ catalogues.each do |collection, cards|
       stats: data.fetch("stats")
     )
     # Ne pas effacer une illustration ajoutée manuellement lors d'un nouveau seed.
-    card.image = data.fetch("image") if card.new_record? || !data.fetch("image").nil?
+    card.image = data["image"] unless data["image"].nil?
+    card.store_image(source) if source
     card.save!
   end
 

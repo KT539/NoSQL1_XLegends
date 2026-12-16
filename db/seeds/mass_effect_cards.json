@@ -4,7 +4,7 @@
     "name": "Kaidan Alenko",
     "rarity": "common",
     "description": "A disciplined biotic officer known for steadiness and loyalty under pressure.",
-    "image": null,
+    "image_file": "kaidan-alenko.jpg",
     "stats": {
       "attack": 6,
       "health": 7
@@ -15,7 +15,7 @@
     "name": "Ashley Williams",
     "rarity": "common",
     "description": "A tough Alliance marine with strong survival instincts and combat training.",
-    "image": null,
+    "image_file": "ashley-williams.jpg",
     "stats": {
       "attack": 7,
       "health": 6
@@ -26,7 +26,7 @@
     "name": "Kasumi Goto",
     "rarity": "common",
     "description": "A master thief who relies on stealth, speed, and clever tactics.",
-    "image": null,
+    "image_file": "kasumi-goto.jpg",
     "stats": {
       "attack": 6,
       "health": 6
@@ -37,7 +37,7 @@
     "name": "Miranda Lawson",
     "rarity": "common",
     "description": "A highly capable Cerberus operative engineered for excellence.",
-    "image": null,
+    "image_file": "miranda-lawson.jpg",
     "stats": {
       "attack": 7,
       "health": 7
@@ -48,7 +48,7 @@
     "name": "Zaeed Massani",
     "rarity": "common",
     "description": "A hardened mercenary veteran with ruthless battlefield experience.",
-    "image": null,
+    "image_file": "zaeed-massani.jpg",
     "stats": {
       "attack": 7,
       "health": 6
@@ -59,7 +59,7 @@
     "name": "Jacob Taylor",
     "rarity": "common",
     "description": "A reliable soldier with balanced combat ability and calm judgment.",
-    "image": null,
+    "image_file": "jacob-taylor.jpg",
     "stats": {
       "attack": 6,
       "health": 7
@@ -70,7 +70,7 @@
     "name": "Joker",
     "rarity": "common",
     "description": "The Normandy's brilliant pilot, priceless in maneuvering and morale.",
-    "image": null,
+    "image_file": "joker.jpg",
     "stats": {
       "attack": 4,
       "health": 6
@@ -81,7 +81,7 @@
     "name": "EDI",
     "rarity": "common",
     "description": "An advanced AI whose analytical power and adaptability are unmatched.",
-    "image": null,
+    "image_file": "edi.jpg",
     "stats": {
       "attack": 7,
       "health": 7
@@ -92,7 +92,7 @@
     "name": "James Vega",
     "rarity": "common",
     "description": "A powerhouse marine who excels in direct combat and frontline action.",
-    "image": null,
+    "image_file": "james-vega.jpg",
     "stats": {
       "attack": 7,
       "health": 7
@@ -103,7 +103,7 @@
     "name": "Steve Cortez",
     "rarity": "common",
     "description": "A skilled shuttle pilot who supports the mission with precision and nerve.",
-    "image": null,
+    "image_file": "steve-cortez.jpg",
     "stats": {
       "attack": 5,
       "health": 6
@@ -114,7 +114,7 @@
     "name": "Tali'Zorah nar Rayya",
     "rarity": "rare",
     "description": "A gifted quarian engineer whose tech mastery can turn any fight.",
-    "image": null,
+    "image_file": "tali-zorah-nar-rayya.jpg",
     "stats": {
       "attack": 8,
       "health": 8
@@ -125,7 +125,7 @@
     "name": "Grunt",
     "rarity": "rare",
     "description": "A tank-bred krogan warrior built for overwhelming aggression.",
-    "image": null,
+    "image_file": "grunt.jpg",
     "stats": {
       "attack": 9,
       "health": 8
@@ -136,7 +136,7 @@
     "name": "Thane Krios",
     "rarity": "rare",
     "description": "A deadly assassin whose focus and precision make him terrifyingly efficient.",
-    "image": null,
+    "image_file": "thane-krios.jpg",
     "stats": {
       "attack": 8,
       "health": 7
@@ -147,7 +147,7 @@
     "name": "Jack",
     "rarity": "rare",
     "description": "An unstable but immensely powerful biotic with explosive offensive power.",
-    "image": null,
+    "image_file": "jack.jpg",
     "stats": {
       "attack": 9,
       "health": 7
@@ -158,7 +158,7 @@
     "name": "Mordin Solus",
     "rarity": "rare",
     "description": "A brilliant salarian scientist whose intellect is as dangerous as any weapon.",
-    "image": null,
+    "image_file": "mordin-solus.jpg",
     "stats": {
       "attack": 8,
       "health": 8
@@ -169,7 +169,7 @@
     "name": "Legion",
     "rarity": "rare",
     "description": "A unique geth platform with exceptional marksmanship and processing power.",
-    "image": null,
+    "image_file": "legion.jpg",
     "stats": {
       "attack": 8,
       "health": 8
@@ -180,7 +180,7 @@
     "name": "Samara",
     "rarity": "rare",
     "description": "A Justicar whose discipline and biotic strength make her formidable.",
-    "image": null,
+    "image_file": "samara.jpg",
     "stats": {
       "attack": 8,
       "health": 9
@@ -191,7 +191,7 @@
     "name": "Javik",
     "rarity": "rare",
     "description": "The last Prothean, bringing ruthless experience from a lost age.",
-    "image": null,
+    "image_file": "javik.jpg",
     "stats": {
       "attack": 9,
       "health": 8
@@ -202,7 +202,7 @@
     "name": "Captain Anderson",
     "rarity": "epic",
     "description": "A legendary Alliance leader respected for courage, wisdom, and command.",
-    "image": null,
+    "image_file": "captain-anderson.jpg",
     "stats": {
       "attack": 9,
       "health": 9
@@ -213,7 +213,7 @@
     "name": "Admiral Hackett",
     "rarity": "epic",
     "description": "The strategic backbone of the Alliance, directing war on a galactic scale.",
-    "image": null,
+    "image_file": "admiral-hackett.jpg",
     "stats": {
       "attack": 9,
       "health": 9
@@ -224,7 +224,7 @@
     "name": "Garrus Vakarian",
     "rarity": "epic",
     "description": "A brilliant sharpshooter and one of Shepard's most trusted allies.",
-    "image": null,
+    "image_file": "garrus-vakarian.jpg",
     "stats": {
       "attack": 9,
       "health": 9
@@ -235,7 +235,7 @@
     "name": "Urdnot Wrex",
     "rarity": "epic",
     "description": "A krogan warlord whose power and leadership can reshape a species.",
-    "image": null,
+    "image_file": "urdnot-wrex.jpg",
     "stats": {
       "attack": 10,
       "health": 9
@@ -246,7 +246,7 @@
     "name": "Liara T'Soni",
     "rarity": "epic",
     "description": "A brilliant asari biotic and information broker with far-reaching influence.",
-    "image": null,
+    "image_file": "liara-t-soni.jpg",
     "stats": {
       "attack": 9,
       "health": 9
@@ -257,7 +257,7 @@
     "name": "Commander Shepard",
     "rarity": "legend",
     "description": "The hero of the galaxy, uniting species and defying impossible odds.",
-    "image": null,
+    "image_file": "commander-shepard.jpg",
     "stats": {
       "attack": 10,
       "health": 10
@@ -268,7 +268,7 @@
     "name": "Harbinger",
     "rarity": "legend",
     "description": "A terrifying Reaper intelligence that embodies overwhelming existential threat.",
-    "image": null,
+    "image_file": "harbinger.jpg",
     "stats": {
       "attack": 10,
       "health": 10
@@ -279,7 +279,7 @@
     "name": "The Illusive Man",
     "rarity": "legend",
     "description": "A master manipulator whose influence and ambition make him dangerously powerful.",
-    "image": null,
+    "image_file": "the-illusive-man.jpg",
     "stats": {
       "attack": 10,
       "health": 9
