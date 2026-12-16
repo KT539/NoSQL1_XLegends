@@ -36,6 +36,8 @@
         <%= link_to "Cards", cards_path,
               aria: { current: ("page" if current_page?(cards_path)) },
               class: "inline-flex min-h-11 items-center rounded-sm border border-amber-300/40 bg-slate-900 px-4 font-serif text-sm font-bold uppercase tracking-widest text-amber-100 shadow-sm transition-colors hover:border-amber-200 hover:bg-amber-300/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 aria-[current=page]:border-amber-300 aria-[current=page]:bg-amber-300/20 sm:px-6" %>
+
+        <%= link_to "Messages", messages_path, class: "inline-flex min-h-11 items-center rounded-sm border border-amber-300/40 bg-slate-900 px-4 font-serif text-sm font-bold uppercase tracking-widest text-amber-100 shadow-sm transition-colors hover:border-amber-200 hover:bg-amber-300/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 aria-[current=page]:border-amber-300 aria-[current=page]:bg-amber-300/20 sm:px-6" %>
       </div>
     </nav>
     <main class="container mx-auto mt-28 px-5 flex">

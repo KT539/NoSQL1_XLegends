@@ -2,6 +2,9 @@ Rails.application.routes.draw do
   # Opening (page d'accueil)
   root "openings#index"
 
+  resources :messages, only: :index
+  get "messages/with/:user_id", to: "messages#show", as: :message_thread
+
   # F01 – Inscription, connexion, déconnexion
   resource :registration, only: %i[new create]
   resource :session, only: %i[new create destroy]

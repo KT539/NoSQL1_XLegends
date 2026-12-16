@@ -1,0 +1,16 @@
+<section class="w-full pb-10">
+  <h1 class="mb-6 text-3xl font-bold tracking-tight">Messages</h1>
+
+  <% if @senders.empty? %>
+    <p>No messages found</p>
+  <% else %>
+    <ul class="space-y-3">
+      <% @senders.each do |sender| %>
+        <li>
+          <%= link_to sender.username, message_thread_path(sender),
+                class: "block rounded-lg border border-slate-200 p-4 font-semibold text-slate-900 hover:border-amber-600 hover:bg-amber-50" %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>
