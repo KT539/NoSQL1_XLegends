@@ -1,0 +1,222 @@
+[
+  {
+    "number": 1,
+    "name": "Jason",
+    "rarity": "legend",
+    "description": "A resourceful outlaw who takes on dangerous jobs and refuses to back down.",
+    "image": null,
+    "stats": {
+      "attack": 10,
+      "health": 10
+    }
+  },
+  {
+    "number": 2,
+    "name": "Lucia",
+    "rarity": "legend",
+    "description": "A determined outlaw who relies on quick thinking and fearless action.",
+    "image": null,
+    "stats": {
+      "attack": 10,
+      "health": 9
+    }
+  },
+  {
+    "number": 3,
+    "name": "Bryan",
+    "rarity": "epic",
+    "description": "A streetwise contact who knows how to keep a risky operation moving.",
+    "image": null,
+    "stats": {
+      "attack": 8,
+      "health": 9
+    }
+  },
+  {
+    "number": 4,
+    "name": "Raul",
+    "rarity": "epic",
+    "description": "A confident operator who thrives when a plan turns into chaos.",
+    "image": null,
+    "stats": {
+      "attack": 9,
+      "health": 8
+    }
+  },
+  {
+    "number": 5,
+    "name": "Cal",
+    "rarity": "epic",
+    "description": "An unpredictable accomplice with a talent for getting out of trouble.",
+    "image": null,
+    "stats": {
+      "attack": 8,
+      "health": 8
+    }
+  },
+  {
+    "number": 6,
+    "name": "Mattia",
+    "rarity": "epic",
+    "description": "A formidable figure who brings determination and nerve to the streets.",
+    "image": null,
+    "stats": {
+      "attack": 9,
+      "health": 8
+    }
+  },
+  {
+    "number": 7,
+    "name": "Roxy",
+    "rarity": "rare",
+    "description": "A sharp-witted character who knows how to make the most of a bad situation.",
+    "image": null,
+    "stats": {
+      "attack": 7,
+      "health": 7
+    }
+  },
+  {
+    "number": 8,
+    "name": "Bux",
+    "rarity": "rare",
+    "description": "A bold personality who brings energy and chaos wherever trouble starts.",
+    "image": null,
+    "stats": {
+      "attack": 8,
+      "health": 6
+    }
+  },
+  {
+    "number": 9,
+    "name": "Valentina",
+    "rarity": "rare",
+    "description": "A composed character who stays focused when the pressure rises.",
+    "image": null,
+    "stats": {
+      "attack": 7,
+      "health": 8
+    }
+  },
+  {
+    "number": 10,
+    "name": "Bobby",
+    "rarity": "rare",
+    "description": "A resilient character who knows how to handle a difficult encounter.",
+    "image": null,
+    "stats": {
+      "attack": 7,
+      "health": 7
+    }
+  },
+  {
+    "number": 11,
+    "name": "Dre’Quan",
+    "rarity": "rare",
+    "description": "An ambitious character who navigates the city through confidence and connections.",
+    "image": null,
+    "stats": {
+      "attack": 7,
+      "health": 8
+    }
+  },
+  {
+    "number": 12,
+    "name": "Mandy",
+    "rarity": "rare",
+    "description": "A resourceful character who can adapt when things do not go according to plan.",
+    "image": null,
+    "stats": {
+      "attack": 6,
+      "health": 8
+    }
+  },
+  {
+    "number": 13,
+    "name": "Crocodile",
+    "rarity": "common",
+    "description": "A fearsome reptile lurking in the waterways of Leonida.",
+    "image": null,
+    "stats": {
+      "attack": 7,
+      "health": 6
+    }
+  },
+  {
+    "number": 14,
+    "name": "Flic",
+    "rarity": "common",
+    "description": "A police officer patrolling the streets and responding to disturbances.",
+    "image": null,
+    "stats": {
+      "attack": 6,
+      "health": 6
+    }
+  },
+  {
+    "number": 15,
+    "name": "Vendeur",
+    "rarity": "common",
+    "description": "A local shopkeeper trying to get through another unpredictable day.",
+    "image": null,
+    "stats": {
+      "attack": 3,
+      "health": 5
+    }
+  },
+  {
+    "number": 16,
+    "name": "PNJ",
+    "rarity": "common",
+    "description": "An ordinary resident caught up in the chaos of city life.",
+    "image": null,
+    "stats": {
+      "attack": 2,
+      "health": 4
+    }
+  },
+  {
+    "number": 17,
+    "name": "Hulk rouge",
+    "rarity": "common",
+    "description": "A red powerhouse with a larger-than-life presence and brute strength.",
+    "image": null,
+    "stats": {
+      "attack": 7,
+      "health": 7
+    }
+  },
+  {
+    "number": 18,
+    "name": "Chien enragé",
+    "rarity": "common",
+    "description": "An aggressive dog that charges at anyone who gets too close.",
+    "image": null,
+    "stats": {
+      "attack": 6,
+      "health": 4
+    }
+  },
+  {
+    "number": 19,
+    "name": "Dolores",
+    "rarity": "common",
+    "description": "A determined local character who knows how to stand her ground.",
+    "image": null,
+    "stats": {
+      "attack": 4,
+      "health": 6
+    }
+  },
+  {
+    "number": 20,
+    "name": "Bigfoot",
+    "rarity": "common",
+    "description": "A mysterious creature rumored to roam the wilderness beyond the city.",
+    "image": null,
+    "stats": {
+      "attack": 6,
+      "health": 7
+    }
+  }
+]

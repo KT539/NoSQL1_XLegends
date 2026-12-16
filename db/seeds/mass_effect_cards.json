@@ -1,0 +1,288 @@
+[
+  {
+    "number": 1,
+    "name": "Kaidan Alenko",
+    "rarity": "common",
+    "description": "A disciplined biotic officer known for steadiness and loyalty under pressure.",
+    "image": null,
+    "stats": {
+      "attack": 6,
+      "health": 7
+    }
+  },
+  {
+    "number": 2,
+    "name": "Ashley Williams",
+    "rarity": "common",
+    "description": "A tough Alliance marine with strong survival instincts and combat training.",
+    "image": null,
+    "stats": {
+      "attack": 7,
+      "health": 6
+    }
+  },
+  {
+    "number": 3,
+    "name": "Kasumi Goto",
+    "rarity": "common",
+    "description": "A master thief who relies on stealth, speed, and clever tactics.",
+    "image": null,
+    "stats": {
+      "attack": 6,
+      "health": 6
+    }
+  },
+  {
+    "number": 4,
+    "name": "Miranda Lawson",
+    "rarity": "common",
+    "description": "A highly capable Cerberus operative engineered for excellence.",
+    "image": null,
+    "stats": {
+      "attack": 7,
+      "health": 7
+    }
+  },
+  {
+    "number": 5,
+    "name": "Zaeed Massani",
+    "rarity": "common",
+    "description": "A hardened mercenary veteran with ruthless battlefield experience.",
+    "image": null,
+    "stats": {
+      "attack": 7,
+      "health": 6
+    }
+  },
+  {
+    "number": 6,
+    "name": "Jacob Taylor",
+    "rarity": "common",
+    "description": "A reliable soldier with balanced combat ability and calm judgment.",
+    "image": null,
+    "stats": {
+      "attack": 6,
+      "health": 7
+    }
+  },
+  {
+    "number": 7,
+    "name": "Joker",
+    "rarity": "common",
+    "description": "The Normandy's brilliant pilot, priceless in maneuvering and morale.",
+    "image": null,
+    "stats": {
+      "attack": 4,
+      "health": 6
+    }
+  },
+  {
+    "number": 8,
+    "name": "EDI",
+    "rarity": "common",
+    "description": "An advanced AI whose analytical power and adaptability are unmatched.",
+    "image": null,
+    "stats": {
+      "attack": 7,
+      "health": 7
+    }
+  },
+  {
+    "number": 9,
+    "name": "James Vega",
+    "rarity": "common",
+    "description": "A powerhouse marine who excels in direct combat and frontline action.",
+    "image": null,
+    "stats": {
+      "attack": 7,
+      "health": 7
+    }
+  },
+  {
+    "number": 10,
+    "name": "Steve Cortez",
+    "rarity": "common",
+    "description": "A skilled shuttle pilot who supports the mission with precision and nerve.",
+    "image": null,
+    "stats": {
+      "attack": 5,
+      "health": 6
+    }
+  },
+  {
+    "number": 11,
+    "name": "Tali'Zorah nar Rayya",
+    "rarity": "rare",
+    "description": "A gifted quarian engineer whose tech mastery can turn any fight.",
+    "image": null,
+    "stats": {
+      "attack": 8,
+      "health": 8
+    }
+  },
+  {
+    "number": 12,
+    "name": "Grunt",
+    "rarity": "rare",
+    "description": "A tank-bred krogan warrior built for overwhelming aggression.",
+    "image": null,
+    "stats": {
+      "attack": 9,
+      "health": 8
+    }
+  },
+  {
+    "number": 13,
+    "name": "Thane Krios",
+    "rarity": "rare",
+    "description": "A deadly assassin whose focus and precision make him terrifyingly efficient.",
+    "image": null,
+    "stats": {
+      "attack": 8,
+      "health": 7
+    }
+  },
+  {
+    "number": 14,
+    "name": "Jack",
+    "rarity": "rare",
+    "description": "An unstable but immensely powerful biotic with explosive offensive power.",
+    "image": null,
+    "stats": {
+      "attack": 9,
+      "health": 7
+    }
+  },
+  {
+    "number": 15,
+    "name": "Mordin Solus",
+    "rarity": "rare",
+    "description": "A brilliant salarian scientist whose intellect is as dangerous as any weapon.",
+    "image": null,
+    "stats": {
+      "attack": 8,
+      "health": 8
+    }
+  },
+  {
+    "number": 16,
+    "name": "Legion",
+    "rarity": "rare",
+    "description": "A unique geth platform with exceptional marksmanship and processing power.",
+    "image": null,
+    "stats": {
+      "attack": 8,
+      "health": 8
+    }
+  },
+  {
+    "number": 17,
+    "name": "Samara",
+    "rarity": "rare",
+    "description": "A Justicar whose discipline and biotic strength make her formidable.",
+    "image": null,
+    "stats": {
+      "attack": 8,
+      "health": 9
+    }
+  },
+  {
+    "number": 18,
+    "name": "Javik",
+    "rarity": "rare",
+    "description": "The last Prothean, bringing ruthless experience from a lost age.",
+    "image": null,
+    "stats": {
+      "attack": 9,
+      "health": 8
+    }
+  },
+  {
+    "number": 19,
+    "name": "Captain Anderson",
+    "rarity": "epic",
+    "description": "A legendary Alliance leader respected for courage, wisdom, and command.",
+    "image": null,
+    "stats": {
+      "attack": 9,
+      "health": 9
+    }
+  },
+  {
+    "number": 20,
+    "name": "Admiral Hackett",
+    "rarity": "epic",
+    "description": "The strategic backbone of the Alliance, directing war on a galactic scale.",
+    "image": null,
+    "stats": {
+      "attack": 9,
+      "health": 9
+    }
+  },
+  {
+    "number": 21,
+    "name": "Garrus Vakarian",
+    "rarity": "epic",
+    "description": "A brilliant sharpshooter and one of Shepard's most trusted allies.",
+    "image": null,
+    "stats": {
+      "attack": 9,
+      "health": 9
+    }
+  },
+  {
+    "number": 22,
+    "name": "Urdnot Wrex",
+    "rarity": "epic",
+    "description": "A krogan warlord whose power and leadership can reshape a species.",
+    "image": null,
+    "stats": {
+      "attack": 10,
+      "health": 9
+    }
+  },
+  {
+    "number": 23,
+    "name": "Liara T'Soni",
+    "rarity": "epic",
+    "description": "A brilliant asari biotic and information broker with far-reaching influence.",
+    "image": null,
+    "stats": {
+      "attack": 9,
+      "health": 9
+    }
+  },
+  {
+    "number": 24,
+    "name": "Commander Shepard",
+    "rarity": "legend",
+    "description": "The hero of the galaxy, uniting species and defying impossible odds.",
+    "image": null,
+    "stats": {
+      "attack": 10,
+      "health": 10
+    }
+  },
+  {
+    "number": 25,
+    "name": "Harbinger",
+    "rarity": "legend",
+    "description": "A terrifying Reaper intelligence that embodies overwhelming existential threat.",
+    "image": null,
+    "stats": {
+      "attack": 10,
+      "health": 10
+    }
+  },
+  {
+    "number": 26,
+    "name": "The Illusive Man",
+    "rarity": "legend",
+    "description": "A master manipulator whose influence and ambition make him dangerously powerful.",
+    "image": null,
+    "stats": {
+      "attack": 10,
+      "health": 9
+    }
+  }
+]
