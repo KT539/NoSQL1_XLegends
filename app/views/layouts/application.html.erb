@@ -24,6 +24,26 @@
   </head>
 
   <body>
-    <%= yield %>
+    <nav aria-label="Main navigation" class="border-y border-amber-300/30 bg-slate-950 bg-linear-to-r from-slate-950 via-slate-900 to-slate-950 shadow-lg shadow-slate-950/20">
+      <div class="container mx-auto flex min-h-20 items-center justify-between gap-4 px-5 py-3">
+        <%= link_to root_path, class: "flex min-h-11 items-center gap-3 rounded-sm text-amber-100 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300" do %>
+          <span aria-hidden="true" class="grid size-7 shrink-0 rotate-45 place-items-center rounded-[3px] border border-amber-300/70 bg-amber-300/10">
+            <span class="size-3 border border-amber-300/70 bg-amber-300/30"></span>
+          </span>
+          <span class="font-serif text-xl font-bold tracking-widest sm:text-2xl">XLegend</span>
+        <% end %>
+
+        <%= link_to "Cards", cards_path,
+              aria: { current: ("page" if current_page?(cards_path)) },
+              class: "inline-flex min-h-11 items-center rounded-sm border border-amber-300/40 bg-slate-900 px-4 font-serif text-sm font-bold uppercase tracking-widest text-amber-100 shadow-sm transition-colors hover:border-amber-200 hover:bg-amber-300/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 aria-[current=page]:border-amber-300 aria-[current=page]:bg-amber-300/20 sm:px-6" %>
+      </div>
+    </nav>
+    <main class="container mx-auto mt-28 px-5 flex">
+      <%= yield %>
+    </main>
+    <% flash.each do |type, message| %>
+      <p class="flash flash-<%= type %>" role="status"><%= message %></p>
+    <% end %>
+
   </body>
 </html>

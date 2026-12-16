@@ -1,2 +1,43 @@
-<h1>Registrations#new</h1>
-<p>Find me in app/views/registrations/new.html.erb</p>
+<% content_for :title, "Sign up – XLegend" %>
+
+<h1>Create an account</h1>
+
+<%= form_with model: @user, url: registration_path do |form| %>
+  <% if @user.errors.any? %>
+    <div id="error_explanation" role="alert">
+      <p>The account could not be created:</p>
+      <ul>
+        <% @user.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :username %>
+    <%= form.text_field :username, required: true, autofocus: true, autocomplete: "username", minlength: 3, maxlength: 20, pattern: "[a-zA-Z0-9_]+" %>
+    <small>3 to 20 characters: letters, digits and _</small>
+  </div>
+
+  <div>
+    <%= form.label :email %>
+    <%= form.email_field :email, autocomplete: "email" %>
+    <small>Optional</small>
+  </div>
+
+  <div>
+    <%= form.label :password %>
+    <%= form.password_field :password, required: true, autocomplete: "new-password", minlength: User::PASSWORD_MIN_LENGTH %>
+    <small>At least <%= User::PASSWORD_MIN_LENGTH %> characters</small>
+  </div>
+
+  <div>
+    <%= form.label :password_confirmation %>
+    <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password" %>
+  </div>
+
+  <%= form.submit "Create my account" %>
+<% end %>
+
+<p>Already have an account? <%= link_to "Log in", new_session_path %></p>

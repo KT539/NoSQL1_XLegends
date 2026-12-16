@@ -1,0 +1,27 @@
+<section class="w-full pb-10">
+  <h1 class="mb-6 text-3xl font-bold tracking-tight">Toutes les cartes</h1>
+
+  <% chip_class = "inline-flex min-h-11 items-center rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-amber-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 aria-[current=page]:border-amber-500 aria-[current=page]:bg-amber-100 aria-[current=page]:text-slate-950" %>
+  <nav aria-label="Filtrer les cartes par jeu" class="mb-6 flex flex-wrap gap-2">
+    <%= link_to "Tous les jeux", cards_path, class: chip_class, aria: { current: ("page" if @game_id.nil?) } %>
+    <% @games.each do |game| %>
+      <% game_id = game.id.to_s %>
+      <%= link_to game.name, cards_path(game_id: game_id), class: chip_class,
+            aria: { current: ("page" if @game_id == game_id) } %>
+    <% end %>
+  </nav>
+
+  <% if @cards.empty? %>
+    <p><%= @game_id ? "Aucune carte pour ce jeu." : "Aucune carte disponible." %></p>
+  <% else %>
+    <ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+      <% @cards.each do |card| %>
+        <li class="flex aspect-[3/4] min-w-0 flex-col justify-end overflow-hidden rounded-xl border border-slate-700 bg-linear-to-br from-slate-800 to-slate-950 text-white shadow-sm">
+          <div class="border-t border-white/10 bg-slate-950/80 p-3 ">
+            <p class="text-sm font-semibold wrap-break-word sm:text-base"><%= card.name %></p>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>
