@@ -7,8 +7,7 @@
     <ul class="space-y-3">
       <% @senders.each do |sender| %>
         <li>
-          <%= link_to sender.username, message_thread_path(sender),
-                class: "block rounded-lg border border-slate-200 p-4 font-semibold text-slate-900 hover:border-amber-600 hover:bg-amber-50" %>
+          <%= link_to sender.username, message_conv_path(username: sender.username), class: "block rounded-lg border border-slate-400 p-4 font-semibold text-slate-900 hover:border-amber-600 hover:bg-amber-50" %>
         </li>
       <% end %>
     </ul>

@@ -3,7 +3,8 @@ Rails.application.routes.draw do
   root "openings#index"
 
   resources :messages, only: :index
-  get "messages/with/:user_id", to: "messages#show", as: :message_thread
+  get "messages/:username", to: "messages#show", as: :message_conv
+  post "messages/:username", to: "messages#create"
 
   # F01 – Inscription, connexion, déconnexion
   resource :registration, only: %i[new create]
