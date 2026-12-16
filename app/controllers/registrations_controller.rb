@@ -3,6 +3,7 @@ class RegistrationsController < ApplicationController
   # MongoDB error code for a duplicate key in a unique index, from Claude
   DUPLICATE_KEY_ERROR = 11000
 
+  skip_before_action :require_login, only: [:new, :create]
   before_action :redirect_if_logged_in
 
   def new
@@ -14,7 +15,7 @@ class RegistrationsController < ApplicationController
 
     if save_user
       log_in(@user)
-      redirect_to root_path, notice: "Welcome #{@user.username}, your account has been created!"
+      redirect_to root_path
     else
       render :new, status: :unprocessable_content
     end

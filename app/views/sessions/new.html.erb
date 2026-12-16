@@ -1,2 +1,29 @@
-<h1>Sessions#new</h1>
-<p>Find me in app/views/sessions/new.html.erb</p>
+<% content_for :title, "Log in – XLegend" %>
+
+<% panel_class = "flex flex-col gap-5 rounded-xl border border-slate-700 bg-linear-to-br from-slate-800 to-slate-950 p-6 text-white shadow-sm sm:p-8" %>
+<% label_class = "text-sm font-semibold text-amber-100" %>
+<% input_class = "min-h-11 rounded-sm border border-slate-600 bg-slate-950/60 px-3 text-white focus:border-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300" %>
+<% submit_class = "mt-2 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-sm border border-amber-300/60 bg-amber-300/15 px-6 font-serif text-sm font-bold uppercase tracking-widest text-amber-100 shadow-sm transition-colors hover:border-amber-200 hover:bg-amber-300/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300" %>
+
+<section class="mx-auto w-full max-w-md pb-10">
+  <h1 class="mb-6 text-3xl font-bold tracking-tight">Log in</h1>
+
+  <%= form_with url: session_path, class: panel_class do |form| %>
+    <div class="flex flex-col gap-1">
+      <%= form.label :username, "Username", class: label_class %>
+      <%= form.text_field :username, value: @username, required: true, autofocus: true, autocomplete: "username", class: input_class %>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <%= form.label :password, "Password", class: label_class %>
+      <%= form.password_field :password, required: true, autocomplete: "current-password", class: input_class %>
+    </div>
+
+    <%= form.submit "Log in", class: submit_class %>
+  <% end %>
+
+  <p class="mt-6 text-sm text-slate-600">
+    No account yet?
+    <%= link_to "Create an account", new_registration_path, class: "font-semibold text-amber-700 underline hover:text-amber-600" %>
+  </p>
+</section>
