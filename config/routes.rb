@@ -14,7 +14,7 @@ Rails.application.routes.draw do
 
   # F04 / F05 – Bibliothèque → Collection (jeu) → Carte
   resources :games, only: %i[index show], path: "library"
-  resources :cards, only: :show
+  resources :cards, only: %i[index show]
 
   # F06 – Recherche et profil des joueurs
   resources :users, only: %i[index show]
