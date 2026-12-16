@@ -1,0 +1,56 @@
+<% content_for :title, "Admin – Users – XLegend" %>
+
+<% panel_class = "rounded-xl border border-slate-700 bg-linear-to-br from-slate-800 to-slate-950 p-5 text-white shadow-sm" %>
+<% input_class = "min-h-11 flex-1 rounded-sm border border-slate-600 bg-slate-950/60 px-3 text-white focus:border-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300" %>
+<% button_class = "inline-flex min-h-11 cursor-pointer items-center justify-center rounded-sm border border-amber-300/60 bg-amber-300/15 px-5 font-serif text-sm font-bold uppercase tracking-widest text-amber-100 shadow-sm transition-colors hover:border-amber-200 hover:bg-amber-300/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300" %>
+
+<section class="mx-auto w-full max-w-3xl pb-10">
+  <h1 class="mb-6 text-3xl font-bold tracking-tight">Users</h1>
+
+  <% if flash[:temporary_password] != nil %>
+    <div role="status" class="mb-6 rounded-xl border border-amber-300/60 bg-amber-100 p-5 text-slate-900">
+      <p class="font-semibold">New temporary password for <%= flash[:temporary_password_user] %>:</p>
+      <p class="my-2 font-mono text-2xl tracking-wider select-all"><%= flash[:temporary_password] %></p>
+      <p class="text-sm">Give it to the player now: it will not be shown again.</p>
+    </div>
+  <% end %>
+
+  <%= form_with url: admin_users_path, method: :get, class: "mb-6 flex gap-3" do |form| %>
+    <%= form.label :search, "Search a username", class: "sr-only" %>
+    <%= form.search_field :search, value: @search, placeholder: "Search a username", class: input_class %>
+    <%= form.submit "Search", name: nil, class: button_class %>
+  <% end %>
+
+  <% if @users.empty? %>
+    <p>No user found.</p>
+  <% else %>
+    <ul class="flex flex-col gap-3">
+      <% @users.each do |user| %>
+        <li class="<%= panel_class %> flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p class="font-semibold text-amber-100">
+              <%= user.username %>
+              <% if user.admin? %>
+                <span class="ml-2 rounded-full border border-amber-300/60 bg-amber-300/15 px-2 py-0.5 text-xs font-bold uppercase tracking-widest">Admin</span>
+              <% end %>
+            </p>
+            <p class="text-xs text-slate-400">
+              <% if user.email.present? %>
+                <%= user.email %> ·
+              <% else %>
+                No email ·
+              <% end %>
+              registered <%= time_ago_in_words(user.created_at) %> ago
+            </p>
+          </div>
+
+          <% if !user.admin? %>
+            <%= button_to "Reset password", reset_password_admin_user_path(user), method: :patch,
+                  form: { data: { turbo_confirm: "Reset the password of #{user.username}? Their current password will stop working." } },
+                  class: button_class %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>

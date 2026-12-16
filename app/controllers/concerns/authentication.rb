@@ -49,4 +49,10 @@ module Authentication
       redirect_to new_session_path
     end
   end
+
+  def require_admin
+    if current_user == nil || !current_user.admin?
+      redirect_to root_path, alert: "This page is reserved for administrators."
+    end
+  end
 end

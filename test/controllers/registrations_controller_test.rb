@@ -51,4 +51,14 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
     assert_equal User::FREE_BOOSTERS, user.boosters
     assert_equal 0, user.coins
   end
+
+  test "the admin role cannot be set from the form" do
+    params = registration_params
+    params[:user][:role] = "admin"
+
+    post registration_path, params: params
+
+    user = User.find_by(username: "alice")
+    assert_equal "player", user.role
+  end
 end

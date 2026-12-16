@@ -42,6 +42,11 @@
 
           <% if logged_in? %>
             <span class="hidden text-sm text-amber-100/80 sm:inline"><%= current_user.username %></span>
+            <% if current_user.admin? %>
+              <%= link_to "Admin", admin_users_path,
+                    aria: { current: ("page" if current_page?(admin_users_path)) },
+                    class: nav_button_class %>
+            <% end %>
             <%# button_to builds a small form: logging out must be a DELETE request, not a link %>
             <%= button_to "Log out", session_path, method: :delete, class: nav_button_class %>
           <% else %>
@@ -59,7 +64,9 @@
       <%= yield %>
     </main>
     <% flash.each do |type, message| %>
-      <p class="flash flash-<%= type %>" role="status"><%= message %></p>
+      <% if type == "notice" || type == "alert" %>
+        <p class="flash flash-<%= type %>" role="status"><%= message %></p>
+      <% end %>
     <% end %>
 
   </body>
