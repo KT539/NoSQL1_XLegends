@@ -33,11 +33,27 @@
           <span class="font-serif text-xl font-bold tracking-widest sm:text-2xl">XLegend</span>
         <% end %>
 
-        <%= link_to "Cards", cards_path,
-              aria: { current: ("page" if current_page?(cards_path)) },
-              class: "inline-flex min-h-11 items-center rounded-sm border border-amber-300/40 bg-slate-900 px-4 font-serif text-sm font-bold uppercase tracking-widest text-amber-100 shadow-sm transition-colors hover:border-amber-200 hover:bg-amber-300/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 aria-[current=page]:border-amber-300 aria-[current=page]:bg-amber-300/20 sm:px-6" %>
 
+        <% nav_button_class = "inline-flex min-h-11 cursor-pointer items-center rounded-sm border border-amber-300/40 bg-slate-900 px-4 font-serif text-sm font-bold uppercase tracking-widest text-amber-100 shadow-sm transition-colors hover:border-amber-200 hover:bg-amber-300/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 aria-[current=page]:border-amber-300 aria-[current=page]:bg-amber-300/20 sm:px-6" %>
         <%= link_to "Messages", messages_path, class: "inline-flex min-h-11 items-center rounded-sm border border-amber-300/40 bg-slate-900 px-4 font-serif text-sm font-bold uppercase tracking-widest text-amber-100 shadow-sm transition-colors hover:border-amber-200 hover:bg-amber-300/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 aria-[current=page]:border-amber-300 aria-[current=page]:bg-amber-300/20 sm:px-6" %>
+        <div class="flex items-center gap-3">
+          <%= link_to "Cards", cards_path,
+                aria: { current: ("page" if current_page?(cards_path)) },
+                class: nav_button_class %>
+
+          <% if logged_in? %>
+            <span class="hidden text-sm text-amber-100/80 sm:inline"><%= current_user.username %></span>
+            <%# button_to builds a small form: logging out must be a DELETE request, not a link %>
+            <%= button_to "Log out", session_path, method: :delete, class: nav_button_class %>
+          <% else %>
+            <%= link_to "Log in", new_session_path,
+                  aria: { current: ("page" if current_page?(new_session_path)) },
+                  class: nav_button_class %>
+            <%= link_to "Sign up", new_registration_path,
+                  aria: { current: ("page" if current_page?(new_registration_path)) },
+                  class: nav_button_class %>
+          <% end %>
+        </div>
       </div>
     </nav>
     <main class="container mx-auto mt-28 px-5 flex">

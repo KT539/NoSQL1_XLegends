@@ -33,9 +33,20 @@ module Authentication
     @current_user = user
   end
 
+  def log_out
+    reset_session
+    @current_user = nil
+  end
+
   def redirect_if_logged_in
     if logged_in?
       redirect_to root_path, notice: "You are already logged in."
+    end
+  end
+
+  def require_login
+    if !logged_in?
+      redirect_to new_session_path
     end
   end
 end
