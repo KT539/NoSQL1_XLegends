@@ -1,43 +1,54 @@
 <% content_for :title, "Sign up – XLegend" %>
 
-<h1>Create an account</h1>
+<% panel_class = "flex flex-col gap-5 rounded-xl border border-slate-700 bg-linear-to-br from-slate-800 to-slate-950 p-6 text-white shadow-sm sm:p-8" %>
+<% label_class = "text-sm font-semibold text-amber-100" %>
+<% input_class = "min-h-11 rounded-sm border border-slate-600 bg-slate-950/60 px-3 text-white focus:border-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300" %>
+<% hint_class = "text-xs text-slate-400" %>
+<% submit_class = "mt-2 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-sm border border-amber-300/60 bg-amber-300/15 px-6 font-serif text-sm font-bold uppercase tracking-widest text-amber-100 shadow-sm transition-colors hover:border-amber-200 hover:bg-amber-300/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300" %>
 
-<%= form_with model: @user, url: registration_path do |form| %>
-  <% if @user.errors.any? %>
-    <div id="error_explanation" role="alert">
-      <p>The account could not be created:</p>
-      <ul>
-        <% @user.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
+<section class="mx-auto w-full max-w-md pb-10">
+  <h1 class="mb-6 text-3xl font-bold tracking-tight">Create an account</h1>
+
+  <%= form_with model: @user, url: registration_path, class: panel_class do |form| %>
+    <% if @user.errors.any? %>
+      <div id="error_explanation" role="alert" class="rounded-sm border border-red-400/60 bg-red-950/50 p-3 text-sm text-red-100">
+        <p class="font-semibold">The account could not be created:</p>
+        <ul class="mt-1 list-inside list-disc">
+          <% @user.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="flex flex-col gap-1">
+      <%= form.label :username, class: label_class %>
+      <%= form.text_field :username, required: true, autofocus: true, autocomplete: "username", minlength: 3, maxlength: 20, pattern: "[a-zA-Z0-9_]+", class: input_class %>
+      <small class="<%= hint_class %>">3 to 20 characters: letters, digits and _</small>
     </div>
+
+    <div class="flex flex-col gap-1">
+      <%= form.label :email, class: label_class %>
+      <%= form.email_field :email, autocomplete: "email", class: input_class %>
+      <small class="<%= hint_class %>">Optional</small>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <%= form.label :password, class: label_class %>
+      <%= form.password_field :password, required: true, autocomplete: "new-password", minlength: User::PASSWORD_MIN_LENGTH, class: input_class %>
+      <small class="<%= hint_class %>">At least <%= User::PASSWORD_MIN_LENGTH %> characters</small>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <%= form.label :password_confirmation, class: label_class %>
+      <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", class: input_class %>
+    </div>
+
+    <%= form.submit "Create my account", class: submit_class %>
   <% end %>
 
-  <div>
-    <%= form.label :username %>
-    <%= form.text_field :username, required: true, autofocus: true, autocomplete: "username", minlength: 3, maxlength: 20, pattern: "[a-zA-Z0-9_]+" %>
-    <small>3 to 20 characters: letters, digits and _</small>
-  </div>
-
-  <div>
-    <%= form.label :email %>
-    <%= form.email_field :email, autocomplete: "email" %>
-    <small>Optional</small>
-  </div>
-
-  <div>
-    <%= form.label :password %>
-    <%= form.password_field :password, required: true, autocomplete: "new-password", minlength: User::PASSWORD_MIN_LENGTH %>
-    <small>At least <%= User::PASSWORD_MIN_LENGTH %> characters</small>
-  </div>
-
-  <div>
-    <%= form.label :password_confirmation %>
-    <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password" %>
-  </div>
-
-  <%= form.submit "Create my account" %>
-<% end %>
-
-<p>Already have an account? <%= link_to "Log in", new_session_path %></p>
+  <p class="mt-6 text-sm text-slate-600">
+    Already have an account?
+    <%= link_to "Log in", new_session_path, class: "font-semibold text-amber-700 underline hover:text-amber-600" %>
+  </p>
+</section>
