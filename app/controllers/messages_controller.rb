@@ -3,12 +3,21 @@ class MessagesController < ApplicationController
   before_action :load_other_user, only: %i[show create]
 
   def index
-    sender_ids = Message.where(receiver_id: current_user.id)
-                        .order_by(created_at: :desc)
-                        .only(:sender_id)
-                        .map(&:sender_id).uniq
-    senders_by_id = User.in(id: sender_ids).index_by(&:id)
-    @senders = sender_ids.filter_map { |id| senders_by_id[id] }
+    user_id = current_user.id
+    participant_ids = Message.any_of({ sender_id: user_id }, { receiver_id: user_id })
+                             .order_by(created_at: :desc, _id: :desc)
+                             .pluck(:sender_id, :receiver_id)
+                             .map { |sender_id, receiver_id| sender_id == user_id ? receiver_id : sender_id }
+                             .uniq
+    users_by_id = User.in(id: participant_ids).index_by(&:id)
+    @conversation_partners = participant_ids.filter_map { |id| users_by_id[id] }
+
+    @username_search_text = params[:recipient].to_s.strip
+    if @username_search_text.present?
+      username_prefix = /\A#{Regexp.escape(@username_search_text)}/i
+      @matching_players = User.where(username: username_prefix).ne(id: user_id)
+                              .order_by(username: :asc).limit(10).to_a
+    end
   end
 
   def show
