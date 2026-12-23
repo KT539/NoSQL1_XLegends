@@ -1,0 +1,56 @@
+<section class="mx-auto w-full max-w-2xl pb-10">
+  <header class="relative mb-5">
+    <h1 class="flex min-h-11 items-center text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Messages</h1>
+
+    <details <%= "open" if @matching_players %>>
+      <summary class="absolute right-0 top-0 inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full bg-amber-100 px-4 text-sm font-semibold text-amber-950 transition-colors hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 [&::-webkit-details-marker]:hidden">
+        <span aria-hidden="true" class="relative size-3 shrink-0 before:absolute before:left-0 before:top-1/2 before:h-px before:w-full before:bg-current after:absolute after:left-1/2 after:top-0 after:h-full after:w-px after:bg-current"></span>
+        New message
+      </summary>
+
+      <div class="mt-4 rounded-2xl bg-slate-50 p-4">
+        <%= form_with url: messages_path, method: :get do |form| %>
+          <%= form.label :recipient, "Recipient username", class: "mb-2 block text-sm font-semibold text-slate-700" %>
+          <div class="flex gap-2">
+            <%= form.search_field :recipient, value: @username_search_text, required: true,
+                  class: "min-h-11 min-w-0 flex-1 rounded-lg bg-white px-3 text-slate-950 ring-1 ring-slate-200 ring-inset focus:outline-2 focus:outline-amber-700" %>
+            <%= form.submit "Search", class: "min-h-11 cursor-pointer rounded-lg bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700" %>
+          </div>
+        <% end %>
+
+        <% if @matching_players %>
+          <% if @matching_players.empty? %>
+            <p class="mt-3 text-sm text-slate-600">No matching players found.</p>
+          <% else %>
+            <ul aria-label="Matching players" class="mt-2 divide-y divide-slate-200/70">
+              <% @matching_players.each do |player| %>
+                <li>
+                  <%= link_to player.username, message_conv_path(username: player.username),
+                        class: "flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-900 hover:bg-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-amber-700" %>
+                </li>
+              <% end %>
+            </ul>
+          <% end %>
+        <% end %>
+      </div>
+    </details>
+  </header>
+
+  <% if @conversation_partners.empty? %>
+    <p class="rounded-2xl bg-slate-50 px-4 py-12 text-center text-sm text-slate-600">No messages found</p>
+  <% else %>
+    <ul aria-label="Conversations" class="divide-y divide-slate-100">
+      <% @conversation_partners.each do |partner| %>
+        <li>
+          <% avatar = tag.span(aria: { hidden: true }, data: { initial: partner.username.first.upcase },
+                class: "grid size-11 shrink-0 place-items-center rounded-full bg-amber-100 text-sm font-bold text-amber-900 before:content-[attr(data-initial)]") %>
+          <% username = tag.span(partner.username, class: "min-w-0 flex-1 truncate text-sm font-semibold text-slate-950") %>
+          <% chevron = tag.span(aria: { hidden: true },
+                class: "size-2 shrink-0 rotate-45 border-r border-t border-slate-400 group-hover:border-slate-700") %>
+          <%= link_to safe_join([avatar, username, chevron]), message_conv_path(username: partner.username),
+                class: "group flex items-center gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-amber-700" %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>
