@@ -21,6 +21,16 @@ class CardsController < ApplicationController
     @card_quantities = current_user.inventories.where(:quantity.gt => 0)
                                    .pluck(:card_id, :quantity)
                                    .to_h
+
+
+    @total_card_count = @cards.size
+    @owned_card_count = @cards.count { |card| @card_quantities.key?(card.id) }
+
+    if @total_card_count.zero?
+      @completion_percentage = 0
+    else
+      @completion_percentage = @owned_card_count * 100.0 / @total_card_count
+    end
   end
   def show
   end

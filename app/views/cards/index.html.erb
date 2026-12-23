@@ -11,6 +11,12 @@
     <% end %>
   </nav>
 
+  <p class="mb-4 text-sm font-semibold text-slate-700">
+    <%= @owned_card_count %> / <%= @total_card_count %> cartes ·
+    <%= number_to_percentage(@completion_percentage, precision: 1, strip_insignificant_zeros: true,
+          separator: ",", format: "%n %") %>
+  </p>
+
   <% if @cards.empty? %>
     <p><%= @game_id ? "Aucune carte pour ce jeu." : "Aucune carte disponible." %></p>
   <% else %>
