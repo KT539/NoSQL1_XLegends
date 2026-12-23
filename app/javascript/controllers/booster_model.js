@@ -15,10 +15,20 @@ function point(u, v, side) {
     Math.sin(v * 19 - u * 9) *
     bulge * envelope
 
+  const rim = Math.min(
+    1,
+    u / .035,
+    (1 - u) / .035,
+    v / .035,
+    (1 - v) / .035
+  )
+
+  const depth = (.028 + .17 * bulge * envelope + crease + ripple) * rim
+
   return [
     (u * 2 - 1) * (.985 + .024 * Math.cos(v * Math.PI * 2)),
     (v - .5) * 3.35,
-    side * (.028 + .17 * bulge * envelope + crease + ripple)
+    side * depth
   ]
 }
 
@@ -147,13 +157,9 @@ function section(low, high) {
   return [
     ["front", face(low, high, 1)],
     ["back", face(low, high, -1)],
+    ["flap", backFlap(low, high)],
 
-    ...["left", "right", "bottom", "top"].map(type => [
-      "edge",
-      edge(low, high, type)
-    ]),
-
-    ["flap", backFlap(low, high)]
+    ["edge", edge(low, high, low === 0 ? "top" : "bottom")]
   ]
 }
 

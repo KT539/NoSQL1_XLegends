@@ -16,37 +16,18 @@
   end
 %>
 
-<div class="relative w-full h-full"
-     data-controller="booster"
-     data-booster-packs-value="<%= packs.to_json %>">
-
+<div class="relative w-full h-full" data-controller="booster" data-booster-packs-value="<%= packs.to_json %>" data-booster-cooldown-value="<%= @cooldown_seconds %>">
   <div class="w-full h-full" data-booster-target="stage"></div>
 
-  <button type="button"
-          class="absolute left-2 sm:left-[18%] top-1/2 -translate-y-1/2 p-3"
-          data-action="booster#previous"
-          aria-label="Previous booster">
-    ❮
-  </button>
-
-  <button type="button"
-          class="absolute right-2 sm:right-[18%] top-1/2 -translate-y-1/2 p-3"
-          data-action="booster#next"
-          aria-label="Next booster">
-    ❯
-  </button>
+  <button type="button" class="absolute left-2 sm:left-[18%] top-1/2 -translate-y-1/2 p-3" data-action="booster#previous" aria-label="Previous booster">❮</button>
+  <button type="button" class="absolute right-2 sm:right-[18%] top-1/2 -translate-y-1/2 p-3" data-action="booster#next" aria-label="Next booster">❯</button>
 
   <div class="absolute bottom-8 left-1/2 -translate-x-1/2">
-    <%= form_with url: openings_path, method: :post, data: { turbo: false } do %>
+    <%= form_with url: openings_path, method: :post, data: { turbo: false, action: "submit->booster#submit" } do %>
       <%= hidden_field_tag :game_id, "", data: { booster_target: "gameId" } %>
       <%= submit_tag "Open Pack", disabled: true, data: { booster_target: "openButton" } %>
     <% end %>
   </div>
 
-  <p class="absolute top-2 left-1/2 -translate-x-1/2"
-     data-booster-target="status"
-     role="status"
-     hidden>
-  </p>
-
+  <p class="absolute top-2 left-1/2 -translate-x-1/2" data-booster-target="status" role="status" hidden></p>
 </div>
