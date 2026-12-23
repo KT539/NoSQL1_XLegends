@@ -111,6 +111,21 @@ Les guillemets sont nécessaires, car certains shells (zsh notamment) interprèt
 
 Le seed donne aussi le rôle `player` aux comptes créés avant l’ajout des rôles. Après la récupération de cette fonctionnalité, relancez `rails db:seed` une fois.
 
+### Sessions
+
+Chaque connexion crée un document dans la collection `user_sessions`. Le cookie du navigateur ne contient que l’identifiant de ce document.
+
+- Une session expire après 2 heures sans activité (`UserSession::IDLE_TIMEOUT`). Un index TTL sur `last_seen_at` laisse MongoDB supprimer lui-même les sessions expirées.
+- Les admins voient toutes les sessions actives sur `/admin/sessions` et peuvent les révoquer. La réinitialisation d’un mot de passe révoque aussi toutes les sessions du joueur.
+
+Mongoid ne crée pas les index automatiquement. Après la récupération de cette fonctionnalité, lancez une fois :
+
+```bash
+ rails db:create_indexes
+```
+
+Sans cette commande, l’application refuse quand même les sessions expirées, mais MongoDB ne les supprime jamais de la base. Si `IDLE_TIMEOUT` change, supprimez puis recréez les index (`rails db:remove_indexes db:create_indexes`), car MongoDB conserve l’ancienne durée.
+
 ### Réinitialisation des données de développement
 
 **Attention** — Cette opération supprime toutes les données de développement, y compris les comptes et les inventaires.

@@ -17,6 +17,7 @@ class User
 
   has_secure_password
 
+  has_many :user_sessions, dependent: :delete_all
   has_many :inventories, dependent: :destroy
   has_many :openings, dependent: :destroy
   has_many :sent_friendships, class_name: "Friendship", inverse_of: :sender, dependent: :destroy
@@ -57,6 +58,10 @@ class User
     self.password = temporary_password
     self.password_confirmation = temporary_password
     save!
+
+    # Logs the player out everywhere (in case of hacked account)
+    user_sessions.delete_all
+
     return temporary_password
   end
 

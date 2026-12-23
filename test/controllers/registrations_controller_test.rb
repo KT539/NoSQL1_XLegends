@@ -19,7 +19,7 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
     user = User.find_by(username: "alice")
     assert_equal 1, User.count
     assert_redirected_to root_path
-    assert_equal user.id.to_s, session[:user_id]
+    assert_equal user.user_sessions.first.id.to_s, session[:user_session_id]
   end
 
   test "a duplicate username is rejected" do
@@ -29,7 +29,7 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
 
     assert_equal 1, User.count
     assert_response :unprocessable_content
-    assert_nil session[:user_id]
+    assert_nil session[:user_session_id]
     assert_select "#error_explanation li", text: /Username has already been taken/ # from Claude
   end
 

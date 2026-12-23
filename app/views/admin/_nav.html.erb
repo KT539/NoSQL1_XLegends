@@ -1,0 +1,7 @@
+<% admin_tab_class = "inline-flex min-h-11 items-center rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-amber-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 aria-[current=page]:border-amber-500 aria-[current=page]:bg-amber-100 aria-[current=page]:text-slate-950" %>
+<nav aria-label="Admin pages" class="mb-6 flex flex-wrap gap-2">
+  <%= link_to "Users", admin_users_path, class: admin_tab_class,
+        aria: { current: ("page" if controller_name == "users") } %>
+  <%= link_to "Sessions", admin_user_sessions_path, class: admin_tab_class,
+        aria: { current: ("page" if controller_name == "user_sessions") } %>
+</nav>
