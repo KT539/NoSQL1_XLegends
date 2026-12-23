@@ -1,33 +1,16 @@
-<%
-  games = @games.index_by(&:name)
-
-  packs = [
-    ["Elden Ring", "elden_ring", 0x8c652c],
-    ["Mass Effect", "mass_effect", 0x32679c],
-    ["Skylanders", "skylanders", 0x368b39],
-    ["GTA VI", "gta6", 0xa62a77]
-  ].map do |name, file, color|
-    {
-      name: name,
-      texture: image_path("boosters/#{file}.jpg"),
-      color: color,
-      game_id: games[name]&.id&.to_s
-    }
-  end
-%>
+<% packs = booster_packs(@games) %>
 
 <div class="relative w-full h-full" data-controller="booster" data-booster-packs-value="<%= packs.to_json %>" data-booster-cooldown-value="<%= @cooldown_seconds %>">
   <div class="w-full h-full" data-booster-target="stage"></div>
 
-  <button type="button" class="absolute left-2 sm:left-[18%] top-1/2 -translate-y-1/2 p-3" data-action="booster#previous" aria-label="Previous booster">❮</button>
-  <button type="button" class="absolute right-2 sm:right-[18%] top-1/2 -translate-y-1/2 p-3" data-action="booster#next" aria-label="Next booster">❯</button>
+  <button type="button" class="absolute left-2 sm:left-[18%] top-1/2 -translate-y-1/2 p-3" data-booster-target="arrow" data-action="booster#previous" aria-label="Previous booster">❮</button>
+  <button type="button" class="absolute right-2 sm:right-[18%] top-1/2 -translate-y-1/2 p-3" data-booster-target="arrow" data-action="booster#next" aria-label="Next booster">❯</button>
 
-  <div class="absolute bottom-8 left-1/2 -translate-x-1/2">
-    <%= form_with url: openings_path, method: :post, data: { turbo: false, action: "submit->booster#submit" } do %>
-      <%= hidden_field_tag :game_id, "", data: { booster_target: "gameId" } %>
-      <%= submit_tag "Open Pack", disabled: true, data: { booster_target: "openButton" } %>
-    <% end %>
-  </div>
+  <p class="absolute bottom-8 left-1/2 -translate-x-1/2" data-booster-target="countdown" role="timer" hidden></p>
+
+  <%= form_with url: openings_path, method: :post, class: "hidden", data: { turbo: false, booster_target: "form", action: "submit->booster#submit" } do %>
+    <%= hidden_field_tag :game_id, "", data: { booster_target: "gameId" } %>
+  <% end %>
 
   <p class="absolute top-2 left-1/2 -translate-x-1/2" data-booster-target="status" role="status" hidden></p>
 </div>
