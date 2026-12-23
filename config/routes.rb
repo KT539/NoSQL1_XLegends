@@ -34,5 +34,14 @@ Rails.application.routes.draw do
   # F09 – Card Opening Battle
   resources :battles, only: %i[index show create]
 
+  # lets the admins reset user passwords
+  namespace :admin do
+    resources :users, only: [:index] do
+      member do
+        patch :reset_password
+      end
+    end
+  end
+
   get "up" => "rails/health#show", as: :rails_health_check
 end

@@ -63,6 +63,10 @@ catalogues.each do |collection, cards|
   puts "#{game.name} : #{cards.size} cartes importées"
 end
 
+# Users created before the role field existed get the default "player" role.
+# ({ role: nil } also matches documents where the field is missing.)
+User.where(role: nil).update_all(role: "player")
+
 # Comptes de démonstration exclusivement en développement/test.
 if Rails.env.development? || Rails.env.test?
   %w[alice bob].each do |username|
@@ -70,6 +74,14 @@ if Rails.env.development? || Rails.env.test?
       user.email = "#{username}@xlegend.test"
       user.password = "password"
     end
+  end
+
+  # Demo admin account, development/test only. Real admins are set with
+  # bin/rails "xlegend:set_role[username,admin]" (see lib/tasks/roles.rake).
+  User.find_or_create_by!(username: "admin") do |user|
+    user.email = "admin@xlegend.test"
+    user.password = "password"
+    user.role = "admin"
   end
 end
 

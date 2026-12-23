@@ -86,4 +86,29 @@ class UserTest < ActiveSupport::TestCase
     assert build_user(username: "alice", email: nil).save(validate: false)
     assert build_user(username: "bob", email: nil).save(validate: false)
   end
+
+  test "a new user is a player, not an admin" do
+    user = build_user
+    user.save!
+    assert_equal "player", user.role
+    assert_not user.admin?
+  end
+
+  test "an unknown role is rejected" do
+    user = build_user
+    user.role = "superuser"
+    assert_not user.valid?
+  end
+
+  test "reset_password! replaces the password with a random one" do
+    user = build_user
+    user.save!
+
+    temporary_password = user.reset_password!
+    user.reload
+
+    assert_equal 12, temporary_password.length
+    assert_not user.authenticate("secret123")
+    assert user.authenticate(temporary_password)
+  end
 end
