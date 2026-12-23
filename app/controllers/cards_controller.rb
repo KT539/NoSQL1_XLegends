@@ -17,4 +17,9 @@ class CardsController < ApplicationController
   def show
   end
 
+  def image
+    card = Card.find(params[:id])
+    send_data card.render_svg, type: "image/svg+xml", disposition: "inline"
+  end
+
 end
