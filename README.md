@@ -88,6 +88,29 @@ Le seeder principal [db/seeds.rb](db/seeds.rb) importe les catalogues JSON de [d
 
 Pour ajouter des cartes, attribuez-leur de nouveaux numéros dans le JSON du jeu. Pour ajouter une collection, créez son catalogue JSON et référencez-le dans `db/seeds.rb`. Conservez les numéros des cartes existantes, puis relancez `db:seed` sans réinitialiser la base.
 
+### Comptes et rôles
+
+Chaque compte a un rôle : `player` (par défaut) ou `admin`. Les admins accèdent à la page `/admin/users`, qui permet de réinitialiser le mot de passe d’un joueur.
+
+En développement et en test, le seed crée trois comptes de démonstration, tous avec le mot de passe `password` :
+
+| Pseudonyme | Rôle |
+|---|---|
+| `alice` | `player` |
+| `bob` | `player` |
+| `admin` | `admin` |
+
+Le rôle admin ne s’attribue jamais depuis l’application. Pour changer le rôle d’un compte, lancez depuis la racine du projet :
+
+```bash
+ rails "xlegend:set_role[alice,admin]"
+ rails "xlegend:set_role[alice,player]"
+```
+
+Les guillemets sont nécessaires, car certains shells (zsh notamment) interprètent les crochets. Le pseudonyme ne tient pas compte de la casse et le changement s’applique dès la requête suivante, sans reconnexion.
+
+Le seed donne aussi le rôle `player` aux comptes créés avant l’ajout des rôles. Après la récupération de cette fonctionnalité, relancez `rails db:seed` une fois.
+
 ### Réinitialisation des données de développement
 
 **Attention** — Cette opération supprime toutes les données de développement, y compris les comptes et les inventaires.

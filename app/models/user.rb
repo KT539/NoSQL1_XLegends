@@ -5,6 +5,7 @@ class User
 
   FREE_BOOSTERS = 10
   PASSWORD_MIN_LENGTH = 8
+  ROLES = ["player", "admin"]
 
   field :username, type: String
   field :email, type: String
@@ -12,6 +13,7 @@ class User
   field :boosters, type: Integer, default: FREE_BOOSTERS
   field :coins, type: Integer, default: 0
   field :total_openings, type: Integer, default: 0
+  field :role, type: String, default: "player"
 
   has_secure_password
 
@@ -43,6 +45,20 @@ class User
                     format: { with: URI::MailTo::EMAIL_REGEXP, allow_blank: true }
   validates :password, length: { minimum: PASSWORD_MIN_LENGTH }, allow_nil: true
   validates :boosters, :coins, :total_openings, numericality: { greater_than_or_equal_to: 0 }
+  validates :role, inclusion: { in: ROLES }
+
+  def admin?
+    return role == "admin"
+  end
+
+  # resets the password into a temporary one the admin can give to the player ; base58 suggested by Claude
+  def reset_password!
+    temporary_password = SecureRandom.base58(12)
+    self.password = temporary_password
+    self.password_confirmation = temporary_password
+    save!
+    return temporary_password
+  end
 
   private
 
