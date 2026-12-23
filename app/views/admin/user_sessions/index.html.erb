@@ -1,0 +1,58 @@
+<% content_for :title, "Admin – Sessions – XLegend" %>
+
+<% panel_class = "rounded-xl border border-slate-700 bg-linear-to-br from-slate-800 to-slate-950 p-5 text-white shadow-sm" %>
+<% input_class = "min-h-11 flex-1 rounded-sm border border-slate-600 bg-slate-950/60 px-3 text-white focus:border-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300" %>
+<% button_class = "inline-flex min-h-11 cursor-pointer items-center justify-center rounded-sm border border-amber-300/60 bg-amber-300/15 px-5 font-serif text-sm font-bold uppercase tracking-widest text-amber-100 shadow-sm transition-colors hover:border-amber-200 hover:bg-amber-300/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300" %>
+<% badge_class = "ml-2 rounded-full border border-amber-300/60 bg-amber-300/15 px-2 py-0.5 text-xs font-bold uppercase tracking-widest" %>
+
+<section class="mx-auto w-full max-w-3xl pb-10">
+  <h1 class="mb-6 text-3xl font-bold tracking-tight">Sessions</h1>
+  <%= render "admin/nav" %>
+
+  <p class="mb-6 text-sm text-slate-600">
+    Every browser where someone is logged in. A session ends by itself after
+    <%= (UserSession::IDLE_TIMEOUT / 1.hour).to_i %> hours without activity.
+  </p>
+
+  <%= form_with url: admin_user_sessions_path, method: :get, class: "mb-6 flex gap-3" do |form| %>
+    <%= form.label :search, "Search a username", class: "sr-only" %>
+    <%= form.search_field :search, value: @search, placeholder: "Search a username", class: input_class %>
+    <%= form.submit "Search", name: nil, class: button_class %>
+  <% end %>
+
+  <% if @user_sessions.empty? %>
+    <p>No active session found.</p>
+  <% else %>
+    <ul class="flex flex-col gap-3">
+      <% @user_sessions.each do |user_session| %>
+        <li class="<%= panel_class %> flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p class="font-semibold text-amber-100">
+              <%= user_session.user.username %>
+              <% if user_session.user.admin? %>
+                <span class="<%= badge_class %>">Admin</span>
+              <% end %>
+              <% if user_session == current_user_session %>
+                <span class="<%= badge_class %>">You</span>
+              <% end %>
+            </p>
+            <p class="text-sm text-slate-300"><%= user_session.device_name %></p>
+            <p class="text-xs text-slate-400">
+              IP <%= user_session.ip_address %> ·
+              logged in <%= time_ago_in_words(user_session.created_at) %> ago ·
+              last activity <%= time_ago_in_words(user_session.last_seen_at) %> ago
+            </p>
+          </div>
+
+          <% if user_session == current_user_session %>
+            <%= button_to "Log out", session_path, method: :delete, class: button_class %>
+          <% elsif !user_session.user.admin? %>
+            <%= button_to "Revoke", admin_user_session_path(user_session, search: @search), method: :delete,
+                  form: { data: { turbo_confirm: "Log #{user_session.user.username} out of #{user_session.device_name}?" } },
+                  class: button_class %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>

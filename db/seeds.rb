@@ -83,6 +83,39 @@ if Rails.env.development? || Rails.env.test?
     user.password = "password"
     user.role = "admin"
   end
+
+  # Demo sessions for the admin sessions page (/admin/sessions).
+  # They use IP addresses from 203.0.113.0/24, a range reserved for examples,
+  # so that running the seed again replaces them without touching real sessions.
+  # No browser holds their cookie: revoking one only removes it from the list.
+  UserSession.where(ip_address: /\A203\.0\.113\./).delete_all
+
+  demo_sessions = [
+    { username: "alice", ip: "203.0.113.10", minutes_ago: 2,
+      user_agent: "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0" },
+    { username: "alice", ip: "203.0.113.11", minutes_ago: 40,
+      user_agent: "Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Mobile Safari/537.36" },
+    { username: "bob", ip: "203.0.113.20", minutes_ago: 15,
+      user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36 Edg/140.0" },
+    # About to expire: MongoDB's TTL index deletes it about 5 minutes after the seed.
+    { username: "bob", ip: "203.0.113.21", minutes_ago: 115,
+      user_agent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1" },
+    # Another admin's session: the app must not let an admin revoke it.
+    { username: "admin", ip: "203.0.113.30", minutes_ago: 30,
+      user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15" }
+  ]
+
+  demo_sessions.each do |demo|
+    last_seen_at = demo[:minutes_ago].minutes.ago
+
+    UserSession.create!(
+      user: User.find_by(username: demo[:username]),
+      ip_address: demo[:ip],
+      user_agent: demo[:user_agent],
+      created_at: last_seen_at - 1.hour,
+      last_seen_at: last_seen_at
+    )
+  end
 end
 
-puts "Seed : #{Game.count} jeux, #{Card.count} cartes, #{User.count} joueurs"
+puts "Seed : #{Game.count} jeux, #{Card.count} cartes, #{User.count} joueurs, #{UserSession.count} sessions"

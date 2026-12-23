@@ -111,4 +111,15 @@ class UserTest < ActiveSupport::TestCase
     assert_not user.authenticate("secret123")
     assert user.authenticate(temporary_password)
   end
+
+  test "reset_password! logs the player out everywhere" do
+    user = build_user
+    user.save!
+    UserSession.create!(user: user, last_seen_at: Time.current)
+    UserSession.create!(user: user, last_seen_at: Time.current)
+
+    user.reset_password!
+
+    assert_equal 0, user.user_sessions.count
+  end
 end
