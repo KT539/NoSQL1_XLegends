@@ -18,9 +18,9 @@ class CardsController < ApplicationController
       [rank, card.name]
     end
 
-    @owned_card_ids = current_user.inventories.where(:quantity.gt => 0)
-                                  .pluck(:card_id)
-                                  .to_set
+    @card_quantities = current_user.inventories.where(:quantity.gt => 0)
+                                   .pluck(:card_id, :quantity)
+                                   .to_h
   end
   def show
   end
