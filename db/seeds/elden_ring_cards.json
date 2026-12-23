@@ -4,7 +4,7 @@
     "name": "Malenia, Blade of Miquella",
     "rarity": "legend",
     "description": "An undefeated swordswoman whose elegant strikes and Scarlet Rot make her a formidable opponent.",
-    "image": null,
+    "image_file": "malenia-blade-of-miquella.jpg",
     "stats": {
       "attack": 10,
       "health": 10
@@ -15,7 +15,7 @@
     "name": "Starscourge Radahn",
     "rarity": "legend",
     "description": "A mighty demigod general who mastered gravity magic and challenged the stars.",
-    "image": null,
+    "image_file": "starscourge-radahn.jpg",
     "stats": {
       "attack": 10,
       "health": 10
@@ -26,7 +26,7 @@
     "name": "Maliketh, the Black Blade",
     "rarity": "epic",
     "description": "A fearsome guardian who wields the power of Destined Death.",
-    "image": null,
+    "image_file": "maliketh-the-black-blade.jpg",
     "stats": {
       "attack": 10,
       "health": 9
@@ -37,7 +37,7 @@
     "name": "Godfrey, First Elden Lord",
     "rarity": "epic",
     "description": "The first Elden Lord, renowned for his overwhelming physical strength and mastery of battle.",
-    "image": null,
+    "image_file": "godfrey-first-elden-lord.jpg",
     "stats": {
       "attack": 10,
       "health": 10
@@ -48,7 +48,7 @@
     "name": "Radagon of the Golden Order",
     "rarity": "epic",
     "description": "A champion of the Golden Order who attacks with a hammer and sacred power.",
-    "image": null,
+    "image_file": "radagon-of-the-golden-order.jpg",
     "stats": {
       "attack": 9,
       "health": 10
@@ -59,7 +59,7 @@
     "name": "Ranni the Witch",
     "rarity": "rare",
     "description": "A mysterious witch who seeks to forge her own fate beyond the Golden Order.",
-    "image": null,
+    "image_file": "ranni-the-witch.jpg",
     "stats": {
       "attack": 8,
       "health": 9
@@ -70,7 +70,7 @@
     "name": "Morgott, the Omen King",
     "rarity": "rare",
     "description": "The hidden protector of Leyndell who conjures weapons of golden light.",
-    "image": null,
+    "image_file": "morgott-the-omen-king.jpg",
     "stats": {
       "attack": 9,
       "health": 8
@@ -81,7 +81,7 @@
     "name": "Mohg, Lord of Blood",
     "rarity": "rare",
     "description": "A demigod who commands bloodflame and seeks to establish his own dynasty.",
-    "image": null,
+    "image_file": "mohg-lord-of-blood.jpg",
     "stats": {
       "attack": 9,
       "health": 8
@@ -92,7 +92,7 @@
     "name": "Rykard, Lord of Blasphemy",
     "rarity": "rare",
     "description": "A lord who joined with a great serpent in pursuit of power and defiance.",
-    "image": null,
+    "image_file": "rykard-lord-of-blasphemy.jpg",
     "stats": {
       "attack": 8,
       "health": 9
@@ -103,7 +103,7 @@
     "name": "Blaidd",
     "rarity": "common",
     "description": "A loyal half-wolf warrior who fights with a massive greatsword.",
-    "image": null,
+    "image_file": "blaidd.jpg",
     "stats": {
       "attack": 7,
       "health": 7
@@ -114,7 +114,7 @@
     "name": "Iron Fist Alexander",
     "rarity": "common",
     "description": "A courageous warrior jar who travels the Lands Between seeking worthy battles.",
-    "image": null,
+    "image_file": "iron-fist-alexander.jpg",
     "stats": {
       "attack": 7,
       "health": 7
@@ -125,7 +125,7 @@
     "name": "Melina",
     "rarity": "common",
     "description": "A mysterious maiden who guides the Tarnished on the journey toward the Erdtree.",
-    "image": null,
+    "image_file": "melina.jpg",
     "stats": {
       "attack": 5,
       "health": 7
@@ -136,7 +136,7 @@
     "name": "Patches",
     "rarity": "common",
     "description": "A cunning opportunist who relies on tricks, ambushes and a talent for survival.",
-    "image": null,
+    "image_file": "patches.jpg",
     "stats": {
       "attack": 6,
       "health": 5
@@ -147,7 +147,7 @@
     "name": "Boc the Seamster",
     "rarity": "common",
     "description": "A kindhearted demi-human with a gift for tailoring garments.",
-    "image": null,
+    "image_file": "boc-the-seamster.jpg",
     "stats": {
       "attack": 3,
       "health": 5
@@ -158,7 +158,7 @@
     "name": "Roderika",
     "rarity": "common",
     "description": "A spirit tuner who helps strengthen the spirit allies of the Tarnished.",
-    "image": null,
+    "image_file": "roderika.jpg",
     "stats": {
       "attack": 4,
       "health": 7
@@ -169,7 +169,7 @@
     "name": "Smithing Master Hewg",
     "rarity": "common",
     "description": "A skilled blacksmith who forges and strengthens weapons at the Roundtable Hold.",
-    "image": null,
+    "image_file": "smithing-master-hewg.jpg",
     "stats": {
       "attack": 6,
       "health": 7
@@ -180,7 +180,7 @@
     "name": "Millicent",
     "rarity": "common",
     "description": "A determined swordswoman seeking answers about her affliction and identity.",
-    "image": null,
+    "image_file": "millicent.jpg",
     "stats": {
       "attack": 7,
       "health": 6
@@ -191,7 +191,7 @@
     "name": "Sorceress Sellen",
     "rarity": "common",
     "description": "A scholar of glintstone sorcery who pursues forbidden magical knowledge.",
-    "image": null,
+    "image_file": "sorceress-sellen.jpg",
     "stats": {
       "attack": 7,
       "health": 5
@@ -202,7 +202,7 @@
     "name": "Nepheli Loux",
     "rarity": "common",
     "description": "A courageous warrior who wields twin axes and fights for justice.",
-    "image": null,
+    "image_file": "nepheli-loux.jpg",
     "stats": {
       "attack": 7,
       "health": 7
@@ -213,7 +213,7 @@
     "name": "Godrick the Grafted",
     "rarity": "common",
     "description": "A demigod who grafts the limbs of others onto himself in pursuit of strength.",
-    "image": null,
+    "image_file": "godrick-the-grafted.jpg",
     "stats": {
       "attack": 7,
       "health": 7

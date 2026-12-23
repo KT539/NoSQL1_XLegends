@@ -25,6 +25,7 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "bootsnap", require: false
 
 gem "mongoid", "~> 9.1"
+gem "carrierwave", "~> 3.1", ">= 3.1.4"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
