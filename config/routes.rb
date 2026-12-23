@@ -14,7 +14,7 @@ Rails.application.routes.draw do
   resource :account, only: :show
 
   # F03 – Ouverture de boosters (POST /openings avec game_id)
-  resources :openings, only: %i[index create]
+  resources :openings, only: %i[index create show]
 
   # F04 / F05 – Bibliothèque → Collection (jeu) → Carte
   resources :games, only: %i[index show], path: "library"

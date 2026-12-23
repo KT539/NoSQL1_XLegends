@@ -6,19 +6,23 @@ import {
 } from "controllers/booster_model"
 
 const DEPTH = 1.1
+const CARD_HEIGHT = 2.1
+const CARD_WIDTH = CARD_HEIGHT * 178.5827 / 249.4488
 
 const { clamp, lerp } = THREE.MathUtils
 
 const ease = t => (1 - Math.cos(Math.PI * t)) / 2
 
 export class BoosterScene {
-  constructor(host, boosters, onSelect, onError) {
+  constructor(host, boosters, onSelect, onError, openingMode = false, initialIndex = 0, onOpen = () => {}) {
     this.host = host
+    this.openingMode = openingMode
     this.boosters = boosters
     this.onSelect = onSelect
+    this.onOpen = onOpen
 
-    this.index = 0
-    this.position = 0
+    this.index = clamp(initialIndex, 0, Math.max(0, boosters.length - 1))
+    this.position = this.index
     this.pointer = null
     this.transition = null
     this.dirty = true
@@ -57,7 +61,8 @@ export class BoosterScene {
       "focus-visible:outline-amber-400"
     )
 
-    this.canvas.tabIndex = 0
+    this.canvas.tabIndex = openingMode ? -1 : 0
+    if (openingMode) this.canvas.style.pointerEvents = "none"
 
     host.append(this.canvas)
 
@@ -79,6 +84,12 @@ export class BoosterScene {
     this.model = createBoosterModel()
 
     const loader = new THREE.TextureLoader()
+
+    if (boosters[0]?.card_back) {
+      this.cardBackTexture = loader.load(boosters[0].card_back, () => { this.dirty = true })
+      this.cardBackTexture.colorSpace = THREE.SRGBColorSpace
+      this.cardBackTexture.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy())
+    }
 
     this.packs = boosters.map((booster, index) => {
       const texture = loader.load(
@@ -155,6 +166,12 @@ export class BoosterScene {
     }
 
     this.canvas.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault()
+        if (!e.repeat && !this.pointer && !this.transition && !this.focusTransition && !this.openingMode) this.onOpen(this.index)
+        return
+      }
+
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return
 
       e.preventDefault()
@@ -169,6 +186,7 @@ export class BoosterScene {
     this.resizeObserver.observe(host)
 
     this.resize()
+    if (this.openingMode) this.addOpeningCards()
     this.notifySelection()
 
     this.last = performance.now()
@@ -202,6 +220,20 @@ export class BoosterScene {
   }
 
   updateLayout() {
+    if (this.focusTransition) return
+
+    if (this.openingMode) {
+      this.packs.forEach(({ slot }, i) => {
+        slot.visible = i === this.index
+        slot.position.set(0, i === this.index ? -(this.openingDrop || 0) : 0, 0)
+        slot.rotation.set(0, 0, 0)
+        slot.scale.setScalar(1.22)
+      })
+
+      this.dirty = true
+      return
+    }
+
     this.packs.forEach(({ slot }, i) => {
       const angle =
         (i - this.position) * 2 * Math.PI / this.packs.length
@@ -222,17 +254,163 @@ export class BoosterScene {
     this.dirty = true
   }
 
+  focusOpening() {
+    if (this.focusTransition || this.disposed) return Promise.resolve()
+
+    const entries = this.packs.map(({ slot }) => ({
+      position: slot.position.clone(),
+      rotation: slot.rotation.y,
+      scale: slot.scale.x
+    }))
+
+    this.canvas.style.pointerEvents = "none"
+    this.canvas.tabIndex = -1
+
+    const selected = this.packs[this.index]
+    selected.returning = null
+    selected.x = selected.y = 0
+
+    return new Promise(resolve => {
+      this.focusTransition = { entries, start: performance.now(), resolve }
+    })
+  }
+
+  addOpeningCards() {
+    if (this.openingCards) return
+
+    const material = new THREE.MeshBasicMaterial({ map: this.cardBackTexture, color: this.cardBackTexture ? 0xffffff : 0x101b2f, transparent: true, alphaTest: .1, side: THREE.DoubleSide, toneMapped: false })
+    const geometry = new THREE.PlaneGeometry(CARD_WIDTH, CARD_HEIGHT)
+    const group = new THREE.Group()
+
+    for (let i = 0; i < 5; i++) {
+      const card = new THREE.Mesh(geometry, material)
+      card.position.set(0, .41, -.019 + i * .003)
+      card.userData.startY = card.position.y
+      group.add(card)
+    }
+
+    this.openingCards = group
+    this.openingCardMeshes = [...group.children].reverse()
+    this.openingCardAssets = { material, geometry }
+    this.packs[this.index].pack.add(group)
+  }
+
+  openingCardRect(index) {
+    const card = this.openingCardMeshes[index]
+    this.scene.updateMatrixWorld(true)
+    this.camera.updateMatrixWorld(true)
+    const canvas = this.canvas.getBoundingClientRect()
+    const points = []
+
+    for (const x of [-CARD_WIDTH / 2, CARD_WIDTH / 2]) {
+      for (const y of [-CARD_HEIGHT / 2, CARD_HEIGHT / 2]) {
+        const p = new THREE.Vector3(x, y, 0).applyMatrix4(card.matrixWorld).project(this.camera)
+        points.push([canvas.left + (p.x + 1) * canvas.width / 2, canvas.top + (1 - p.y) * canvas.height / 2])
+      }
+    }
+
+    const left = Math.min(...points.map(p => p[0]))
+    const top = Math.min(...points.map(p => p[1]))
+    return { left, top, width: Math.max(...points.map(p => p[0])) - left, height: Math.max(...points.map(p => p[1])) - top }
+  }
+
+  lowerOpeningPack(progress) {
+    this.openingDrop = 1.18 * ease(progress)
+    this.packs[this.index].slot.position.y = -this.openingDrop
+    this.dirty = true
+  }
+
+  liftOpeningCard(index, progress) {
+    const card = this.openingCardMeshes[index]
+    card.position.y = card.userData.startY + 2.06 * ease(progress)
+    this.dirty = true
+  }
+
+  hideOpeningCard(index) {
+    this.openingCardMeshes[index].visible = false
+    this.dirty = true
+  }
+
+  openingHandleRect() {
+    this.scene.updateMatrixWorld(true)
+    this.camera.updateMatrixWorld(true)
+
+    const bounds = new THREE.Box3().setFromObject(this.packs[this.index].pack.children[1])
+    const points = []
+
+    for (const x of [bounds.min.x, bounds.max.x]) {
+      for (const y of [bounds.min.y, bounds.max.y]) {
+        for (const z of [bounds.min.z, bounds.max.z]) {
+          const p = new THREE.Vector3(x, y, z).project(this.camera)
+          points.push([(p.x + 1) * this.host.clientWidth / 2, (1 - p.y) * this.host.clientHeight / 2])
+        }
+      }
+    }
+
+    const left = Math.min(...points.map(p => p[0]))
+    const top = Math.min(...points.map(p => p[1]))
+    return { left, top, width: Math.max(...points.map(p => p[0])) - left, height: Math.max(...points.map(p => p[1])) - top }
+  }
+
+  tearTop(progress, direction = 1) {
+    const top = this.packs[this.index].pack.children[1]
+
+    if (!this.tearParts) {
+      const loose = top.clone(true)
+      top.parent.add(loose)
+      const heldPlane = new THREE.Plane()
+      const loosePlane = new THREE.Plane()
+      const materials = []
+
+      for (const [group, plane] of [[top, heldPlane], [loose, loosePlane]]) {
+        group.traverse(mesh => {
+          if (!mesh.isMesh) return
+          mesh.material = mesh.material.clone()
+          mesh.material.clippingPlanes = [plane]
+          mesh.material.needsUpdate = true
+          materials.push(mesh.material)
+        })
+      }
+
+      this.renderer.localClippingEnabled = true
+      this.tearParts = { loose, heldPlane, loosePlane, materials }
+    }
+
+    const { loose, heldPlane, loosePlane } = this.tearParts
+    const edge = 1.03
+    const cutProgress = Math.min(progress / .9, 1)
+    const cut = direction * (-edge + 2 * edge * cutProgress)
+    const pivot = new THREE.Vector3(cut, (0.87 - .5) * 3.35, 0)
+    const angle = -direction * .32 * Math.sin(cutProgress * Math.PI / 2)
+    const release = THREE.MathUtils.smoothstep(progress, .9, 1)
+
+    // The remaining foil stays fixed; only the already separated piece pivots.
+    loose.rotation.z = angle
+    loose.position.copy(pivot).sub(pivot.clone().applyAxisAngle(new THREE.Vector3(0, 0, 1), angle))
+    loose.position.x += direction * release * .85
+    loose.position.y += release * .95
+    loose.position.z = release * .18
+
+    this.scene.updateMatrixWorld(true)
+    heldPlane.set(new THREE.Vector3(direction, 0, 0), -direction * cut).applyMatrix4(top.matrixWorld)
+    loosePlane.set(new THREE.Vector3(-direction, 0, 0), direction * cut).applyMatrix4(loose.matrixWorld)
+
+    top.visible = cutProgress < 1
+    loose.visible = progress > 0 && progress < 1
+    this.dirty = true
+  }
+
   notifySelection() {
     this.canvas.setAttribute(
       "aria-label",
-      `${this.boosters[this.index].name} booster. Drag to rotate or use arrow keys to change collection.`
+      `${this.boosters[this.index].name} booster. Click or press Enter to open. Drag to rotate or use arrow keys to change collection.`
     )
 
     this.onSelect(this.index)
   }
 
   move(direction) {
-    if (this.pointer || this.transition) return
+    if (this.pointer || this.transition || this.focusTransition || this.openingMode) return
 
     this.snapTo(this.position + direction)
   }
@@ -278,6 +456,8 @@ export class BoosterScene {
     if (
       this.pointer ||
       this.transition ||
+      this.focusTransition ||
+      this.openingMode ||
       event.button !== 0 ||
       !event.isPrimary
     ) return
@@ -290,6 +470,8 @@ export class BoosterScene {
       x: event.clientX,
       y: event.clientY,
       startX: event.clientX,
+      startY: event.clientY,
+      moved: false,
       position: this.position
     }
 
@@ -326,6 +508,9 @@ export class BoosterScene {
     const p = this.pointer
 
     if (!p || event.pointerId !== p.id) return
+
+    if (!p.moved && Math.hypot(event.clientX - p.startX, event.clientY - p.startY) <= 6) return
+    p.moved = true
 
     if (p.rotate) {
       const entry = this.packs[this.index]
@@ -374,6 +559,8 @@ export class BoosterScene {
         front: Math.round(y / turn) * turn,
         start: performance.now()
       }
+
+      if (!cancelled && !p.moved && Math.hypot(event.clientX - p.startX, event.clientY - p.startY) <= 6 && this.hitIndex(event) === this.index) this.onOpen(this.index)
     } else {
       const offset = this.position - p.position
 
@@ -418,6 +605,36 @@ export class BoosterScene {
       }
 
       this.updateLayout()
+    }
+
+    if (this.focusTransition) {
+      const focus = this.focusTransition
+      const t = clamp((now - focus.start) / (this.reducedMotion ? 120 : 650), 0, 1)
+      const eased = ease(t)
+
+      this.packs.forEach(({ slot }, i) => {
+        const from = focus.entries[i]
+        if (i === this.index) {
+          slot.position.copy(from.position).multiplyScalar(1 - eased)
+          slot.rotation.y = lerp(from.rotation, 0, eased)
+          slot.scale.setScalar(lerp(from.scale, 1.22, eased))
+        } else {
+          const direction = Math.sign(from.position.x) || (i < this.index ? -1 : 1)
+          slot.position.set(from.position.x + direction * 8 * eased, from.position.y, from.position.z - 3 * eased)
+          slot.scale.setScalar(lerp(from.scale, .65, eased))
+        }
+      })
+
+      this.dirty = true
+
+      if (t === 1) {
+        this.focusTransition = null
+        this.openingMode = true
+        this.packs[this.index].pack.rotation.set(0, 0, 0)
+        this.addOpeningCards()
+        this.updateLayout()
+        focus.resolve()
+      }
     }
 
     for (const entry of this.packs) {
@@ -484,7 +701,11 @@ export class BoosterScene {
     }
 
     this.packs.forEach(({ texture }) => texture.dispose())
+    this.cardBackTexture?.dispose()
 
+    this.tearParts?.materials.forEach(material => material.dispose())
+    if (this.openingCardAssets) Object.values(this.openingCardAssets).forEach(asset => asset.dispose())
+    this.focusTransition?.resolve()
     this.model.dispose()
     this.environment.dispose()
     this.renderer.dispose()

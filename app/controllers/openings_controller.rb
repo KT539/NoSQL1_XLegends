@@ -8,6 +8,16 @@ class OpeningsController < ApplicationController
     @cooldown_seconds = cooldown_seconds(current_user)
   end
 
+  def show
+    @opening = current_user.openings.where(id: params[:id].to_s).first
+    return head :not_found unless @opening && @opening.game
+
+    @cards = @opening.cards
+    return head :not_found if @cards.any?(&:nil?)
+
+    @total_cards = @opening.game.cards.count
+  end
+
   def create
     game = Game.where(id: params[:game_id].to_s).first
     return head :not_found unless game
@@ -21,13 +31,15 @@ class OpeningsController < ApplicationController
       cards_by_rarity[rarity].sample
     end
 
+    opening = nil
+
     User.transaction do
       user = User.find(current_user.id)
 
       raise CooldownError if cooldown_seconds(user).positive?
 
       user.inc(total_openings: 1)
-      user.openings.create!(game: game, card_ids: cards.map(&:id))
+      opening = user.openings.create!(game: game, card_ids: cards.map(&:id))
 
       cards.each do |card|
         inventory = user.inventories.where(card_id: card.id).first
@@ -40,7 +52,7 @@ class OpeningsController < ApplicationController
       end
     end
 
-    redirect_to root_path, status: :see_other
+    redirect_to opening_path(opening), status: :see_other
   rescue CooldownError
     redirect_to root_path, status: :see_other
   end
