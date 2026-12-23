@@ -1,0 +1,24 @@
+<% pack = booster_packs([@opening.game]).find { |item| item[:game_id] == @opening.game.id.to_s } %>
+
+<div class="fixed inset-x-0 top-20 bottom-0 overflow-x-hidden overflow-y-auto bg-white touch-none" data-controller="pack-opening" data-action="pointerdown->pack-opening#startTear pointermove->pack-opening#dragTear pointerup->pack-opening#endTear pointercancel->pack-opening#cancelTear lostpointercapture->pack-opening#cancelTear" data-pack-opening-packs-value="<%= [pack].compact.to_json %>" data-pack-opening-home-url-value="<%= root_path %>">
+  <div class="absolute inset-0" data-pack-opening-target="stage"></div>
+  <button type="button" class="absolute z-20 hidden cursor-grab touch-none" data-pack-opening-target="tear" data-action="click->pack-opening#clickTear" aria-label="Tear open booster"></button>
+
+  <div class="relative z-10 hidden min-h-full flex-col items-center justify-center px-3 py-2 sm:px-5 touch-none" data-pack-opening-target="results" data-action="pointerdown->pack-opening#startPeek pointermove->pack-opening#dragPeek pointerup->pack-opening#endPeek pointercancel->pack-opening#endPeek lostpointercapture->pack-opening#endPeek">
+    <div class="relative shrink-0" data-pack-opening-target="stack">
+      <% @cards.each_with_index do |card, index| %>
+        <button type="button" class="absolute inset-0 h-full w-full cursor-pointer select-none disabled:pointer-events-none" style="perspective: 1000px" data-pack-opening-target="card" data-action="click->pack-opening#reveal" aria-label="Reveal card <%= index + 1 %>" aria-hidden="true" disabled>
+          <span class="absolute inset-0 block" style="transform-style: preserve-3d; transform: rotateY(0deg)" data-face="turn">
+            <img class="absolute inset-0 h-full w-full object-contain" style="backface-visibility: hidden; -webkit-backface-visibility: hidden" src="<%= image_path("template/XLegend-card-back.svg") %>" alt="" draggable="false" data-face="back">
+            <img class="absolute inset-0 h-full w-full object-contain" style="transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden" src="<%= opening_card_image(card, @total_cards) %>" alt="<%= card.name %>" draggable="false" aria-hidden="true" data-face="front">
+          </span>
+        </button>
+      <% end %>
+    </div>
+  </div>
+
+  <section class="hidden min-h-full flex-col items-center justify-center gap-6 px-4 py-6" data-pack-opening-target="summary">
+    <div class="grid w-full max-w-[640px] grid-cols-6 gap-3" data-pack-opening-target="summaryCards"></div>
+    <button type="button" data-pack-opening-target="continue" data-action="click->pack-opening#continueOpening">Continuer</button>
+  </section>
+</div>

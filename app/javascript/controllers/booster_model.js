@@ -25,9 +25,11 @@ function point(u, v, side) {
 
   const depth = (.028 + .17 * bulge * envelope + crease + ripple) * rim
 
+  const seam = .009 * Math.sin(u * Math.PI * 29) * Math.sin(u * Math.PI * 47) * Math.max(0, 1 - Math.abs(v - CUT) / .035)
+
   return [
     (u * 2 - 1) * (.985 + .024 * Math.cos(v * Math.PI * 2)),
-    (v - .5) * 3.35,
+    (v - .5) * 3.35 + seam,
     side * depth
   ]
 }

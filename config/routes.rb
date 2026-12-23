@@ -10,10 +10,13 @@ Rails.application.routes.draw do
 
   resource :account, only: :show
 
-  resources :openings, only: %i[index create]
+
+  resources :openings, only: %i[index create show]
 
   resources :games, only: %i[index show], path: "library"
-  resources :cards, only: %i[index show]
+  resources :cards, only: %i[index show] do
+    get :image, on: :member
+  end
 
   resources :users, only: %i[index show]
 
