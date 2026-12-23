@@ -19,7 +19,7 @@
         <li class="min-w-0">
           <%= image_tag image_card_path(card, format: :svg),
                 alt: card.name, loading: "lazy", decoding: "async",
-                class: "block aspect-[5/7] w-full rounded-xl shadow-sm" %>
+                class: class_names("block aspect-[5/7] w-full rounded-xl shadow-sm", grayscale: !@owned_card_ids.include?(card.id)) %>
         </li>
       <% end %>
     </ul>

@@ -6,13 +6,21 @@ class CardsController < ApplicationController
 
     # permit extracts le game_id des parametres de la  request
     @game_id = params.permit(:game_id)[:game_id]
-    cards = Card.order(name: 1)
+    cards = Card.all
 
     if @game_id
       cards = cards.where(game_id: @game_id)
     end
 
-    @cards = cards
+    rarity_order = ["legend", "epic", "rare", "common"]
+    @cards = cards.sort_by do |card|
+      rank = rarity_order.index(card.rarity) || rarity_order.length
+      [rank, card.name]
+    end
+
+    @owned_card_ids = current_user.inventories.where(:quantity.gt => 0)
+                                  .pluck(:card_id)
+                                  .to_set
   end
   def show
   end
